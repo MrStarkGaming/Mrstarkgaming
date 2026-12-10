@@ -585,62 +585,128 @@ setInterval(() => {
   
     
    // =========================
-// DRAG JARVIS WINDOW
+// DRAG & RESIZE JARVIS WINDOW
 // =========================
 
-window.addEventListener("load", () => {
+function initJarvisWindowControls() {
   const chat = document.getElementById("jarvis-chat");
   const header = document.querySelector(".jarvis-header");
+  const resizeTl = document.getElementById("jarvis-resize-tl");
 
   if (!chat || !header) return;
 
   let dragging = false;
+  let resizing = false;
   let offsetX = 0;
   let offsetY = 0;
+  let startX = 0;
+  let startY = 0;
+  let startWidth = 0;
+  let startHeight = 0;
+  let startLeft = 0;
+  let startTop = 0;
 
-  header.addEventListener("mousedown", (e) => {
-    if (e.target.closest("#jarvis-close")) return;
+  function startDrag(clientX, clientY) {
     dragging = true;
     const rect = chat.getBoundingClientRect();
-    offsetX = e.clientX - rect.left;
-    offsetY = e.clientY - rect.top;
+    offsetX = clientX - rect.left;
+    offsetY = clientY - rect.top;
     chat.style.left = rect.left + "px";
     chat.style.top = rect.top + "px";
     chat.style.right = "auto";
     chat.style.bottom = "auto";
+  }
+
+  function startResizeTl(clientX, clientY) {
+    resizing = true;
+    const rect = chat.getBoundingClientRect();
+    startX = clientX;
+    startY = clientY;
+    startWidth = rect.width;
+    startHeight = rect.height;
+    startLeft = rect.left;
+    startTop = rect.top;
+    chat.style.left = startLeft + "px";
+    chat.style.top = startTop + "px";
+    chat.style.right = "auto";
+    chat.style.bottom = "auto";
+  }
+
+  function moveResizeTl(clientX, clientY) {
+    const minW = 300;
+    const minH = 350;
+    const rightEdge = startLeft + startWidth;
+    const bottomEdge = startTop + startHeight;
+
+    let newLeft = Math.max(10, Math.min(startLeft + (clientX - startX), rightEdge - minW));
+    let newTop = Math.max(10, Math.min(startTop + (clientY - startY), bottomEdge - minH));
+
+    chat.style.left = newLeft + "px";
+    chat.style.top = newTop + "px";
+    chat.style.width = (rightEdge - newLeft) + "px";
+    chat.style.height = (bottomEdge - newTop) + "px";
+  }
+
+  header.addEventListener("mousedown", (e) => {
+    if (e.target.closest("#jarvis-close, #jarvis-resize-tl")) return;
+    startDrag(e.clientX, e.clientY);
   });
 
+  header.addEventListener("touchstart", (e) => {
+    if (e.target.closest("#jarvis-close, #jarvis-resize-tl")) return;
+    startDrag(e.touches[0].clientX, e.touches[0].clientY);
+  });
+
+  if (resizeTl) {
+    resizeTl.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      startResizeTl(e.clientX, e.clientY);
+    });
+
+    resizeTl.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      startResizeTl(e.touches[0].clientX, e.touches[0].clientY);
+    });
+  }
+
   document.addEventListener("mousemove", (e) => {
+    if (resizing) {
+      moveResizeTl(e.clientX, e.clientY);
+      return;
+    }
     if (!dragging) return;
     chat.style.left = (e.clientX - offsetX) + "px";
     chat.style.top = (e.clientY - offsetY) + "px";
   });
 
-  document.addEventListener("mouseup", () => {
-    dragging = false;
-  });
-
-  header.addEventListener("touchstart", (e) => {
-    dragging = true;
-    const rect = chat.getBoundingClientRect();
-    offsetX = e.touches[0].clientX - rect.left;
-    offsetY = e.touches[0].clientY - rect.top;
-    chat.style.left = rect.left + "px";
-    chat.style.top = rect.top + "px";
-    chat.style.right = "auto";
-    chat.style.bottom = "auto";
-  });
-
   document.addEventListener("touchmove", (e) => {
+    if (resizing) {
+      moveResizeTl(e.touches[0].clientX, e.touches[0].clientY);
+      return;
+    }
     if (!dragging) return;
     chat.style.left = (e.touches[0].clientX - offsetX) + "px";
     chat.style.top = (e.touches[0].clientY - offsetY) + "px";
   });
 
+  document.addEventListener("mouseup", () => {
+    dragging = false;
+    resizing = false;
+  });
+
   document.addEventListener("touchend", () => {
     dragging = false;
+    resizing = false;
   });
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initJarvisWindowControls);
+} else {
+  initJarvisWindowControls();
+}
 
 // =========================================
 // AUTO REORDER: ANDROID FIRST ON MOBILE

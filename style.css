@@ -1094,6 +1094,34 @@ JARVIS AI CHAT
 
   box-shadow:0 0 30px rgba(0,191,255,.25);
 }
+
+#jarvis-resize-tl{
+  position:absolute;
+  top:0;
+  left:0;
+  width:18px;
+  height:18px;
+  cursor:nwse-resize;
+  z-index:20;
+  touch-action:none;
+}
+
+#jarvis-resize-tl::before{
+  content:"";
+  position:absolute;
+  top:5px;
+  left:5px;
+  width:8px;
+  height:8px;
+  border-top:2px solid rgba(0,191,255,.75);
+  border-left:2px solid rgba(0,191,255,.75);
+  border-top-left-radius:3px;
+  transition:border-color .2s ease;
+}
+
+#jarvis-resize-tl:hover::before{
+  border-color:#fff;
+}
   
 .jarvis-header{
   cursor:move;
