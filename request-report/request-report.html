@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Request & Report Hub</title>
+<meta name="description" content="Request new games, report broken download links, or get help from MR STARK GAMING Community Support Center.">
+<meta name="google-adsense-account" content="ca-pub-7506763251567476">
+<title>Request &amp; Report Hub — MR STARK GAMING</title>
 
 <link rel="icon" href="https://res.cloudinary.com/dpewo7gkw/image/upload/q_auto/f_auto/v1781134672/Mr_Stark_Gmaing_Logo_maoggk.png">
 
@@ -14,9 +16,6 @@
     <!-- ========================================= -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7506763251567476"
         crossorigin="anonymous"></script>
-
-
-
 
 </head>
 
@@ -73,69 +72,56 @@
         <label>Screenshot Link (Optional)</label>
         <input type="text" id="screenshot" placeholder="Paste Google Drive or Imgur Link">
     
-        <button type="submit">
+        <button type="submit" id="submitBtn">
             Submit Request
         </button>
     
     </form>
 
+    <div style="text-align:center; margin:20px 0 30px;">
+        <a href="../index.html" style="display:inline-block; padding:12px 24px; background:#00bfff; color:#000; text-decoration:none; font-weight:700; border-radius:10px;">← Back To Home</a>
+    </div>
+
 </section>
 
-
-
-  
 <script>
 document.getElementById("gameForm").addEventListener("submit", async function(e){
 
     e.preventDefault();
+
+    const submitBtn = document.getElementById("submitBtn");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
 
     const formURL =
     "https://docs.google.com/forms/d/e/1FAIpQLSfpJPRHYYU3Kw5CRZxFQOYjkN_NLacz8M4GxPQG8r-Q9OkfCA/formResponse";
 
     const data = new FormData();
 
-data.append("entry.1582356728",
-    document.getElementById("email").value);
-
-data.append("entry.536872370",
-    document.getElementById("requestType").value);
-
-data.append("entry.1725591322",
-    document.getElementById("device").value);
-
-data.append("entry.104060538",
-    document.getElementById("gameName").value);
-
-data.append("entry.1677447922",
-    document.getElementById("description").value);
-
-data.append("entry.1421051940",
-    document.getElementById("screenshot").value);
+    data.append("entry.1582356728", document.getElementById("email").value);
+    data.append("entry.536872370", document.getElementById("requestType").value);
+    data.append("entry.1725591322", document.getElementById("device").value);
+    data.append("entry.104060538", document.getElementById("gameName").value);
+    data.append("entry.1677447922", document.getElementById("description").value);
+    data.append("entry.1421051940", document.getElementById("screenshot").value);
 
     try {
-
         await fetch(formURL,{
             method:"POST",
             mode:"no-cors",
             body:data
         });
 
-       
         window.location.href = "../thankyou.html";
-
-
-
     } catch(err){
-
-        alert("❌ Submission Failed");
-
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Request";
+        alert("❌ Submission Failed. Please try again.");
         console.error(err);
-
     }
 
 });
 </script>
 
-<script src="script.js"></script>
 </body>
 </html>

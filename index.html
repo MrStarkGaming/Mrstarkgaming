@@ -1,19 +1,28 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 
 <html lang="en">
 
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- ========================================= -->
     <!-- META SETTINGS -->
     <!-- ========================================= -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MR STARK GAMING — Curated directory of PC & Android games, mods, installation tutorials, troubleshooting fixes, and gaming guides in one place.">
+    <meta name="robots" content="index, follow">
+    <meta name="google-adsense-account" content="ca-pub-7506763251567476">
+    <link rel="canonical" href="https://starkgames.pages.dev/">
+
+    <meta property="og:title" content="MR STARK GAMING — PC & Android Games, Mods & Guides">
+    <meta property="og:description" content="Explore PC and Android game directories, installation guides, DLL fixes, mods, and gaming tutorials on MR STARK GAMING.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://starkgames.pages.dev/">
+    <meta property="og:image" content="https://res.cloudinary.com/dpewo7gkw/image/upload/q_auto/f_auto/v1781134672/Mr_Stark_Gmaing_Logo_maoggk.png">
 
     <!-- ========================================= -->
     <!-- PAGE TITLE -->
     <!-- ========================================= -->
-    <title>MR STARK GAMING</title>
+    <title>MR STARK GAMING — PC & Android Games, Mods & Guides</title>
     <link rel="icon" type="image/png"
         href="https://res.cloudinary.com/dpewo7gkw/image/upload/q_auto/f_auto/v1781134672/Mr_Stark_Gmaing_Logo_maoggk.png">
 
@@ -38,11 +47,6 @@
     <!-- ========================================= -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7506763251567476"
         crossorigin="anonymous"></script>
-
-
-
-
-
 </head>
 
 <body>
@@ -63,10 +67,10 @@
         </a>
 
 
-        <div class="menu-btn" onclick="toggleMenu()">☰</div>
+        <div class="menu-btn" onclick="toggleMenu()" role="button" tabindex="0" aria-label="Toggle navigation menu">☰</div>
 
 
-        <nav class="nav-links">
+        <nav class="nav-links" aria-label="Main navigation">
             <a href="#home">Home</a>
             <a href="#pc-games">PC Games</a>
             <a href="#android-trending-games">Android</a>
@@ -76,9 +80,9 @@
         </nav>
 
         <div class="nav-search">
-            <input type="text" id="searchBox" placeholder="Search">
+            <input type="text" id="searchBox" placeholder="Search games..." aria-label="Search games">
 
-            <button>
+            <button type="button" id="searchBtn" aria-label="Search games">
                 <i class="fa-solid fa-magnifying-glass"></i>
             </button>
         </div>
@@ -106,7 +110,7 @@
 
             <div class="btns">
 
-                <a href="https://www.youtube.com/@Mrstark0719" class="btn-primary">
+                <a href="https://www.youtube.com/@Mrstark0719" class="btn-primary" target="_blank" rel="noopener noreferrer">
                     YOUTUBE
                 </a>
 
@@ -114,7 +118,7 @@
                     TUTORIALS
                 </a>
 
-                <a href="https://www.paypal.com/ncp/payment/TMDLKFEAJS6JE" class="btn-support" target="_blank">
+                <a href="https://www.paypal.com/ncp/payment/TMDLKFEAJS6JE" class="btn-support" target="_blank" rel="noopener noreferrer">
                     SUPPORT US
                 </a>
 
@@ -170,15 +174,13 @@
                 Discover the latest trending games, upcoming releases, and the most played titles across all gaming
                 platforms.
             </p>
-            <div class="slider-hint left">❮</div>
-            <div class="slider-hint right">❯</div>
 
             <div class="games-grid" id="trending-slider">
 
                 <!-- PRAGMATA -->
-                <a href="https://ankergames.net/game/pragmata" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/pragmata" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/05-2026/pragmata-poster_Ynb1ry_1778795641.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/05-2026/pragmata-poster_Ynb1ry_1778795641.webp"
                         alt="PRAGMATA">
                         
                     <div class="game-overlay">
@@ -186,9 +188,9 @@
                     </div>
                 </a>
                 <!-- Forza Horizon 6 -->
-                <a href="https://ankergames.net/game/forza-horizon-6" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/forza-horizon-6" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/05-2026/forza-horizon-6-poster_ieWeRS_1778479002.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/05-2026/forza-horizon-6-poster_ieWeRS_1778479002.webp"
                         alt="Forza Horizon 6">
 
                     <div class="game-overlay">
@@ -198,9 +200,9 @@
                 </a>
 
                 <!-- 007 First Light -->
-                <a href="https://ankergames.net/game/007-first-light" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/007-first-light" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/05-2026/007-first-light-poster_xQZ796_1779822721.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/05-2026/007-first-light-poster_xQZ796_1779822721.webp"
                         alt="007 First Light">
 
                     <div class="game-overlay">
@@ -210,9 +212,9 @@
                 </a>
 
                 <!-- Resident Evil Requiem -->
-                <a href="https://ankergames.net/game/resident-evil-requiem" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/resident-evil-requiem" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/04-2026/resident-evil-requiem-poster_hZ8TPv_1775773347.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/04-2026/resident-evil-requiem-poster_hZ8TPv_1775773347.webp"
                         alt="Resident Evil Requiem">
 
                     <div class="game-overlay">
@@ -222,9 +224,9 @@
                 </a>
 
                 <!-- GTA 5 -->
-                <a href="https://ankergames.net/game/grand-theft-auto-v" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/grand-theft-auto-v" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/11-2024/rC9KLPG02A.webp" alt="GTA 5">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/11-2024/rC9KLPG02A.webp" alt="GTA 5">
 
                     <div class="game-overlay">
                         <h3>GTA 5</h3>
@@ -232,9 +234,9 @@
                 </a>
 
                 <!-- Black Myth: Wukong -->
-                <a href="https://ankergames.net/game/black-myth-wukong" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/black-myth-wukong" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/01-2026/BX96cxP0Qj.webp" alt="Black Myth: Wukong">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/01-2026/BX96cxP0Qj.webp" alt="Black Myth: Wukong">
 
                     <div class="game-overlay">
                         <h3>Black Myth: Wukong</h3>
@@ -243,9 +245,9 @@
                 </a>
 
                 <!-- TEKKEN 8 -->
-                <a href="https://ankergames.net/game/tekken-8" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/tekken-8" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/10-2024/H1yPbQsE6d.webp" alt="TEKKEN 8">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/H1yPbQsE6d.webp" alt="TEKKEN 8">
 
                     <div class="game-overlay">
                         <h3>TEKKEN 8</h3>
@@ -254,9 +256,9 @@
                 </a>
 
                 <!-- Mafia: The Old Country -->
-                <a href="https://ankergames.net/game/mafia-the-old-country" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/mafia-the-old-country" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/08-2025/LaILP2T9B7.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/08-2025/LaILP2T9B7.webp"
                         alt="Mafia: The Old Country">
 
                     <div class="game-overlay">
@@ -266,9 +268,9 @@
                 </a>
 
                 <!-- DEATH STRANDING 2: ON THE BEACH -->
-                <a href="https://ankergames.net/game/death-stranding-2-on-the-beach" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/death-stranding-2-on-the-beach" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/03-2026/death-stranding-2-on-the-beach-poster_ud0VHM_1773776068.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/03-2026/death-stranding-2-on-the-beach-poster_ud0VHM_1773776068.webp"
                         alt="DEATH STRANDING 2: ON THE BEACH">
 
                     <div class="game-overlay">
@@ -278,9 +280,9 @@
                 </a>
 
                 <!-- DOOM: The Dark Ages -->
-                <a href="https://ankergames.net/game/doom-the-dark-ages" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/doom-the-dark-ages" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/03-2026/doom-the-dark-ages-poster_WKUOAi_1773439547.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/03-2026/doom-the-dark-ages-poster_WKUOAi_1773439547.webp"
                         alt="DOOM: The Dark Ages">
 
                     <div class="game-overlay">
@@ -290,9 +292,9 @@
                 </a>
 
                 <!-- Phasmophobia -->
-                <a href="https://ankergames.net/game/phasmophobia" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/phasmophobia" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/10-2024/t9phU6S7JF.webp" alt="Phasmophobia">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/t9phU6S7JF.webp" alt="Phasmophobia">
 
                     <div class="game-overlay">
                         <h3>Phasmophobia</h3>
@@ -302,9 +304,9 @@
                 </a>
 
                 <!-- MindsEye -->
-                <a href="https://ankergames.net/game/mindseye" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/mindseye" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/06-2025/58pzBPa8Xw.webp" alt="MindsEye">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/06-2025/58pzBPa8Xw.webp" alt="MindsEye">
 
                     <div class="game-overlay">
                         <h3>MindsEye</h3>
@@ -313,9 +315,9 @@
                 </a>
 
                 <!-- WUCHANG: Fallen Feathers -->
-                <a href="https://ankergames.net/game/wuchang-fallen-feathers" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/wuchang-fallen-feathers" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/07-2025/acqi1DRlEQ.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/07-2025/acqi1DRlEQ.webp"
                         alt="WUCHANG: Fallen Feathers">
 
                     <div class="game-overlay">
@@ -324,9 +326,9 @@
                 </a>
 
                 <!-- Hogwarts Legacy -->
-                <a href="https://ankergames.net/game/hogwarts-legacy" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/hogwarts-legacy" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/10-2024/kF7l9AlZpK.webp" alt="Hogwarts Legacy">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/kF7l9AlZpK.webp" alt="Hogwarts Legacy">
 
                     <div class="game-overlay">
                         <h3>Hogwarts Legacy</h3>
@@ -335,9 +337,9 @@
                 </a>
 
                 <!-- Red Dead Redemption 2 -->
-                <a href="https://ankergames.net/game/red-dead-redemption-2" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/red-dead-redemption-2" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/09-2024/aoHkaZfHc8.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/09-2024/aoHkaZfHc8.webp"
                         alt="Red Dead Redemption 2">
 
                     <div class="game-overlay">
@@ -347,9 +349,9 @@
                 </a>
 
                 <!-- Elden Ring -->
-                <a href="https://ankergames.net/game/elden-ring" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/elden-ring" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/09-2024/g0Bas1tohY.webp" alt="Elden Ring">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/09-2024/g0Bas1tohY.webp" alt="Elden Ring">
 
                     <div class="game-overlay">
                         <h3>Elden Ring</h3>
@@ -358,9 +360,9 @@
                 </a>
 
                 <!-- Far Cry 6 -->
-                <a href="https://ankergames.net/game/far-cry-6" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/far-cry-6" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/10-2024/jiOPD3DJrJ.webp" alt="Far Cry 6">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/jiOPD3DJrJ.webp" alt="Far Cry 6">
 
                     <div class="game-overlay">
                         <h3>Far Cry 6</h3>
@@ -369,9 +371,9 @@
 
 
                 <!-- inZOI -->
-                <a href="https://ankergames.net/game/inzoi" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/inzoi" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/03-2025/4F23ukg202.webp" alt="inZOI">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/03-2025/4F23ukg202.webp" alt="inZOI">
 
                     <div class="game-overlay">
                         <h3>inZOI</h3>
@@ -380,9 +382,9 @@
                 </a>
 
                 <!-- Lost Soul Aside -->
-                <a href="https://ankergames.net/game/lost-soul-aside" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/lost-soul-aside" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/08-2025/3RSvWgPfi4.webp" alt="Lost Soul Aside">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/08-2025/3RSvWgPfi4.webp" alt="Lost Soul Aside">
 
                     <div class="game-overlay">
                         <h3>Lost Soul Aside</h3>
@@ -391,9 +393,9 @@
                 </a>
 
                 <!-- MECCHA CHAMELEON -->
-                <a href="https://ankergames.net/game/meccha-chameleon" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/meccha-chameleon" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/06-2026/meccha-chameleon-poster_vQ5vIm_1781155632.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/06-2026/meccha-chameleon-poster_vQ5vIm_1781155632.webp"
                         alt="MECCHA CHAMELEON">
 
                     <div class="game-overlay">
@@ -402,9 +404,9 @@
 
                 </a>
                 <!-- PRAGMATA -->
-                <a href="https://ankergames.net/game/pragmata" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/pragmata" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/05-2026/pragmata-poster_Ynb1ry_1778795641.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/05-2026/pragmata-poster_Ynb1ry_1778795641.webp"
                         alt="PRAGMATA">
 
                     <div class="game-overlay">
@@ -412,9 +414,9 @@
                     </div>
                 </a>
                 <!-- Forza Horizon 6 -->
-                <a href="https://ankergames.net/game/forza-horizon-6" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/forza-horizon-6" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/05-2026/forza-horizon-6-poster_ieWeRS_1778479002.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/05-2026/forza-horizon-6-poster_ieWeRS_1778479002.webp"
                         alt="Forza Horizon 6">
 
                     <div class="game-overlay">
@@ -424,9 +426,9 @@
                 </a>
 
                 <!-- 007 First Light -->
-                <a href="https://ankergames.net/game/007-first-light" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/007-first-light" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/05-2026/007-first-light-poster_xQZ796_1779822721.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/05-2026/007-first-light-poster_xQZ796_1779822721.webp"
                         alt="007 First Light">
 
                     <div class="game-overlay">
@@ -436,9 +438,9 @@
                 </a>
 
                 <!-- Resident Evil Requiem -->
-                <a href="https://ankergames.net/game/resident-evil-requiem" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/resident-evil-requiem" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/04-2026/resident-evil-requiem-poster_hZ8TPv_1775773347.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/04-2026/resident-evil-requiem-poster_hZ8TPv_1775773347.webp"
                         alt="Resident Evil Requiem">
 
                     <div class="game-overlay">
@@ -448,9 +450,9 @@
                 </a>
 
                 <!-- GTA 5 -->
-                <a href="https://ankergames.net/game/grand-theft-auto-v" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/grand-theft-auto-v" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/11-2024/rC9KLPG02A.webp" alt="GTA 5">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/11-2024/rC9KLPG02A.webp" alt="GTA 5">
 
                     <div class="game-overlay">
                         <h3>GTA 5</h3>
@@ -458,9 +460,9 @@
                 </a>
 
                 <!-- Black Myth: Wukong -->
-                <a href="https://ankergames.net/game/black-myth-wukong" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/black-myth-wukong" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/01-2026/BX96cxP0Qj.webp" alt="Black Myth: Wukong">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/01-2026/BX96cxP0Qj.webp" alt="Black Myth: Wukong">
 
                     <div class="game-overlay">
                         <h3>Black Myth: Wukong</h3>
@@ -469,9 +471,9 @@
                 </a>
 
                 <!-- TEKKEN 8 -->
-                <a href="https://ankergames.net/game/tekken-8" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/tekken-8" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/10-2024/H1yPbQsE6d.webp" alt="TEKKEN 8">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/H1yPbQsE6d.webp" alt="TEKKEN 8">
 
                     <div class="game-overlay">
                         <h3>TEKKEN 8</h3>
@@ -480,9 +482,9 @@
                 </a>
 
                 <!-- Mafia: The Old Country -->
-                <a href="https://ankergames.net/game/mafia-the-old-country" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/mafia-the-old-country" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/08-2025/LaILP2T9B7.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/08-2025/LaILP2T9B7.webp"
                         alt="Mafia: The Old Country">
 
                     <div class="game-overlay">
@@ -492,9 +494,9 @@
                 </a>
 
                 <!-- DEATH STRANDING 2: ON THE BEACH -->
-                <a href="https://ankergames.net/game/death-stranding-2-on-the-beach" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/death-stranding-2-on-the-beach" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/03-2026/death-stranding-2-on-the-beach-poster_ud0VHM_1773776068.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/03-2026/death-stranding-2-on-the-beach-poster_ud0VHM_1773776068.webp"
                         alt="DEATH STRANDING 2: ON THE BEACH">
 
                     <div class="game-overlay">
@@ -504,9 +506,9 @@
                 </a>
 
                 <!-- DOOM: The Dark Ages -->
-                <a href="https://ankergames.net/game/doom-the-dark-ages" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/doom-the-dark-ages" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/03-2026/doom-the-dark-ages-poster_WKUOAi_1773439547.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/03-2026/doom-the-dark-ages-poster_WKUOAi_1773439547.webp"
                         alt="DOOM: The Dark Ages">
 
                     <div class="game-overlay">
@@ -516,9 +518,9 @@
                 </a>
 
                 <!-- Phasmophobia -->
-                <a href="https://ankergames.net/game/phasmophobia" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/phasmophobia" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/10-2024/t9phU6S7JF.webp" alt="Phasmophobia">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/t9phU6S7JF.webp" alt="Phasmophobia">
 
                     <div class="game-overlay">
                         <h3>Phasmophobia</h3>
@@ -528,9 +530,9 @@
                 </a>
 
                 <!-- MindsEye -->
-                <a href="https://ankergames.net/game/mindseye" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/mindseye" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/06-2025/58pzBPa8Xw.webp" alt="MindsEye">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/06-2025/58pzBPa8Xw.webp" alt="MindsEye">
 
                     <div class="game-overlay">
                         <h3>MindsEye</h3>
@@ -539,9 +541,9 @@
                 </a>
 
                 <!-- WUCHANG: Fallen Feathers -->
-                <a href="https://ankergames.net/game/wuchang-fallen-feathers" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/wuchang-fallen-feathers" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/07-2025/acqi1DRlEQ.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/07-2025/acqi1DRlEQ.webp"
                         alt="WUCHANG: Fallen Feathers">
 
                     <div class="game-overlay">
@@ -550,9 +552,9 @@
                 </a>
 
                 <!-- Hogwarts Legacy -->
-                <a href="https://ankergames.net/game/hogwarts-legacy" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/hogwarts-legacy" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/10-2024/kF7l9AlZpK.webp" alt="Hogwarts Legacy">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/kF7l9AlZpK.webp" alt="Hogwarts Legacy">
 
                     <div class="game-overlay">
                         <h3>Hogwarts Legacy</h3>
@@ -561,9 +563,9 @@
                 </a>
 
                 <!-- Red Dead Redemption 2 -->
-                <a href="https://ankergames.net/game/red-dead-redemption-2" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/red-dead-redemption-2" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/09-2024/aoHkaZfHc8.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/09-2024/aoHkaZfHc8.webp"
                         alt="Red Dead Redemption 2">
 
                     <div class="game-overlay">
@@ -573,9 +575,9 @@
                 </a>
 
                 <!-- Elden Ring -->
-                <a href="https://ankergames.net/game/elden-ring" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/elden-ring" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/09-2024/g0Bas1tohY.webp" alt="Elden Ring">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/09-2024/g0Bas1tohY.webp" alt="Elden Ring">
 
                     <div class="game-overlay">
                         <h3>Elden Ring</h3>
@@ -584,9 +586,9 @@
                 </a>
 
                 <!-- Far Cry 6 -->
-                <a href="https://ankergames.net/game/far-cry-6" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/far-cry-6" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/10-2024/jiOPD3DJrJ.webp" alt="Far Cry 6">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/jiOPD3DJrJ.webp" alt="Far Cry 6">
 
                     <div class="game-overlay">
                         <h3>Far Cry 6</h3>
@@ -595,9 +597,9 @@
 
 
                 <!-- inZOI -->
-                <a href="https://ankergames.net/game/inzoi" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/inzoi" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/03-2025/4F23ukg202.webp" alt="inZOI">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/03-2025/4F23ukg202.webp" alt="inZOI">
 
                     <div class="game-overlay">
                         <h3>inZOI</h3>
@@ -606,9 +608,9 @@
                 </a>
 
                 <!-- Lost Soul Aside -->
-                <a href="https://ankergames.net/game/lost-soul-aside" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/lost-soul-aside" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/08-2025/3RSvWgPfi4.webp" alt="Lost Soul Aside">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/08-2025/3RSvWgPfi4.webp" alt="Lost Soul Aside">
 
                     <div class="game-overlay">
                         <h3>Lost Soul Aside</h3>
@@ -617,9 +619,9 @@
                 </a>
 
                 <!-- MECCHA CHAMELEON -->
-                <a href="https://ankergames.net/game/meccha-chameleon" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/meccha-chameleon" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://ankergames.net/uploads/poster/06-2026/meccha-chameleon-poster_vQ5vIm_1781155632.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/06-2026/meccha-chameleon-poster_vQ5vIm_1781155632.webp"
                         alt="MECCHA CHAMELEON">
 
                     <div class="game-overlay">
@@ -653,12 +655,11 @@
 
                <!-- Grand Theft Auto VI -->
     <a href="https://ankergames.net/game/grand-theft-auto-vi" 
-    class="game-card" 
-    target="_blank" 
+    class="game-card" target="_blank" rel="noopener noreferrer" 
     data-keywords="gta, gta6, gta 6, gtavi, gta vi, grand theft auto, grand theft auto 6, grand theft auto vi, rockstar">
 
      <!-- Cover Image -->
-     <img src="https://ankergames.net/uploads/poster/11-2026/pUXR1qmVA1.webp" 
+     <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/11-2026/pUXR1qmVA1.webp" 
           alt="Grand Theft Auto VI, GTA 6, gta6, gtavi, gta">
 
      <div class="game-overlay">
@@ -670,10 +671,10 @@
  </a>
                 <!-- Grand Theft Auto San Andreas -->
 
-                <a href="https://ankergames.net/game/grand-theft-auto-san-andreas" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/grand-theft-auto-san-andreas" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/11-2024/kD5LBEt1cd.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/11-2024/kD5LBEt1cd.webp"
                         alt="Grand Theft Auto San Andreas">
 
                     <div class="game-overlay">
@@ -684,10 +685,10 @@
 
                 <!-- Grand Theft Auto: Vice City -->
 
-                <a href="https://ankergames.net/game/grand-theft-auto-vice-city" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/grand-theft-auto-vice-city" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/11-2024/Eu0k6GSYG0.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/11-2024/Eu0k6GSYG0.webp"
                         alt="Grand Theft Auto: Vice City">
 
                     <div class="game-overlay">
@@ -697,10 +698,10 @@
                 </a>
                 <!-- Grand Theft Auto III -->
 
-                <a href="https://ankergames.net/game/grand-theft-auto-iii" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/grand-theft-auto-iii" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/11-2024/QZzZYav0ym.webp" alt="Grand Theft Auto III">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/11-2024/QZzZYav0ym.webp" alt="Grand Theft Auto III">
 
                     <div class="game-overlay">
                         <h3>Grand Theft Auto III</h3>
@@ -710,10 +711,10 @@
 
                 <!-- Cyberpunk 2077 -->
 
-                <a href="https://ankergames.net/game/cyberpunk-2077" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/cyberpunk-2077" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/IUgOUDjwWT.webp" alt="Cyberpunk 2077">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/IUgOUDjwWT.webp" alt="Cyberpunk 2077">
 
                     <div class="game-overlay">
                         <h3>Cyberpunk 2077</h3>
@@ -722,10 +723,10 @@
                 </a>
                 <!-- Watch Dogs -->
 
-                <a href="https://ankergames.net/game/watch-dogs" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/watch-dogs" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/sKsCXJdLQd.webp" alt="Watch Dogs">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/sKsCXJdLQd.webp" alt="Watch Dogs">
 
                     <div class="game-overlay">
                         <h3>Watch Dogs</h3>
@@ -735,10 +736,10 @@
 
                 <!-- Watch Dogs 2 -->
 
-                <a href="https://ankergames.net/game/watch-dogs-2" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/watch-dogs-2" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/jccAKJVDhP.webp" alt="Watch Dogs 2">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/jccAKJVDhP.webp" alt="Watch Dogs 2">
 
                     <div class="game-overlay">
                         <h3>Watch Dogs 2</h3>
@@ -747,11 +748,10 @@
                 </a>
                 <!-- Watch Dogs Legion -->
 
-                <a href="https://ankergames.net/uploads/poster/11-2024/ylHpiq4suD.webp" class="game-card"
-                    target="_blank">
+                <a href="https://ankergames.net/uploads/poster/11-2024/ylHpiq4suD.webp" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/11-2024/ylHpiq4suD.webp" alt="Watch Dogs Legion">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/11-2024/ylHpiq4suD.webp" alt="Watch Dogs Legion">
 
                     <div class="game-overlay">
                         <h3>Watch Dogs Legion</h3>
@@ -761,10 +761,10 @@
 
                 <!-- Sleeping Dogs -->
 
-                <a href="https://ankergames.net/game/sleeping-dogs" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/sleeping-dogs" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/11-2024/fzN8NbP5b3.webp" alt="Sleeping Dogs">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/11-2024/fzN8NbP5b3.webp" alt="Sleeping Dogs">
 
                     <div class="game-overlay">
                         <h3>Sleeping Dogs</h3>
@@ -774,10 +774,10 @@
 
                 <!-- Just Cause 4 -->
 
-                <a href="https://ankergames.net/game/just-cause-4" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/just-cause-4" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/M65vaHdbRD.webp" alt="Just Cause 4">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/M65vaHdbRD.webp" alt="Just Cause 4">
 
                     <div class="game-overlay">
                         <h3>Just Cause 4</h3>
@@ -788,10 +788,10 @@
 
                 <!-- Just Cause 3 -->
 
-                <a href="https://ankergames.net/game/just-cause-3" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/just-cause-3" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/W0LN5EZqe0.webp" alt="Just Cause 3">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/W0LN5EZqe0.webp" alt="Just Cause 3">
 
                     <div class="game-overlay">
                         <h3>Just Cause 3</h3>
@@ -802,10 +802,10 @@
 
                 <!-- Mafia III -->
 
-                <a href="https://ankergames.net/game/mafia-iii" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/mafia-iii" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/11-2024/srdMA6zPMM.webp" alt="Mafia III">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/11-2024/srdMA6zPMM.webp" alt="Mafia III">
 
                     <div class="game-overlay">
                         <h3>Mafia III</h3>
@@ -816,10 +816,10 @@
 
                 <!-- Mafia II -->
 
-                <a href="https://ankergames.net/game/mafia-ii" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/mafia-ii" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/01-2025/JDRvSh2TXt.webp" alt="Mafia II">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/01-2025/JDRvSh2TXt.webp" alt="Mafia II">
 
                     <div class="game-overlay">
                         <h3>Mafia II</h3>
@@ -852,10 +852,10 @@
 
                 <!-- Cricket World Cup 2011 -->
 
-                <a href="https://thefileslocker.net/1aqjz70pc8el.html" class="game-card" target="_blank">
+                <a href="https://thefileslocker.net/1aqjz70pc8el.html" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://m.media-amazon.com/images/I/51vOUhBr2QL._AC_SL3840_.jpg" alt="Cricket World Cup 2011">
+                    <img loading="lazy" decoding="async" src="https://m.media-amazon.com/images/I/51vOUhBr2QL._AC_SL3840_.jpg" alt="Cricket World Cup 2011">
 
                     <div class="game-overlay">
                         <h3>Cricket World Cup 2011</h3>
@@ -865,10 +865,10 @@
 
                 <!-- Cricket 07 -->
 
-                <a href="https://oldgamesdownload.com/cricket-07-bdt/" class="game-card" target="_blank">
+                <a href="https://oldgamesdownload.com/cricket-07-bdt/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://upload.wikimedia.org/wikipedia/en/9/94/Cricket07.png" alt="Cricket 07">
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/9/94/Cricket07.png" alt="Cricket 07">
 
                     <div class="game-overlay">
                         <h3>Cricket 07</h3>
@@ -878,10 +878,10 @@
 
                 <!-- Mortal Kombat 11 -->
 
-                <a href="https://ankergames.net/game/mortal-kombat-11" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/mortal-kombat-11" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/01-2025/qGhAuTQh8I.webp" alt="Mortal Kombat 11">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/01-2025/qGhAuTQh8I.webp" alt="Mortal Kombat 11">
 
                     <div class="game-overlay">
                         <h3>Mortal Kombat 11</h3>
@@ -891,10 +891,10 @@
 
                 <!-- Mortal Kombat X -->
 
-                <a href="https://ankergames.net/game/mortal-kombat-x" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/mortal-kombat-x" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/03-2025/9YLGC8Wlrt.webp" alt="Mortal Kombat X">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/03-2025/9YLGC8Wlrt.webp" alt="Mortal Kombat X">
 
                     <div class="game-overlay">
                         <h3>Mortal Kombat X</h3>
@@ -906,10 +906,10 @@
 
                 <!-- God of War (2018) -->
 
-                <a href="https://ankergames.net/game/god-of-war" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/god-of-war" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/09-2024/ZPgHDOthHZ.webp" alt="God of War (2018)">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/09-2024/ZPgHDOthHZ.webp" alt="God of War (2018)">
 
                     <div class="game-overlay">
                         <h3>God of War (2018)</h3>
@@ -918,10 +918,10 @@
                 </a>
                 <!-- God of War Ragnarök -->
 
-                <a href="https://ankergames.net/game/god-of-war-ragnarok" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/god-of-war-ragnarok" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/nteta6YxRj.webp" alt="God of War Ragnarök">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/nteta6YxRj.webp" alt="God of War Ragnarök">
 
                     <div class="game-overlay">
                         <h3>God of War Ragnarök</h3>
@@ -931,11 +931,10 @@
 
                 <!-- Prince of Persia The Two Thrones -->
 
-                <a href="https://ankergames.net/game/prince-of-persia-the-two-thrones" class="game-card"
-                    target="_blank">
+                <a href="https://ankergames.net/game/prince-of-persia-the-two-thrones" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/3FBbPbs0NV.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/3FBbPbs0NV.webp"
                         alt="Prince of Persia The Two Thrones">
 
                     <div class="game-overlay">
@@ -948,11 +947,10 @@
 
                 <!-- Prince of Persia The Forgotten Sands -->
 
-                <a href="https://ankergames.net/game/prince-of-persia-the-forgotten-sands" class="game-card"
-                    target="_blank">
+                <a href="https://ankergames.net/game/prince-of-persia-the-forgotten-sands" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/04-2025/9vac7maCll.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/04-2025/9vac7maCll.webp"
                         alt="Prince of Persia The Forgotten Sands">
 
                     <div class="game-overlay">
@@ -965,10 +963,10 @@
 
                 <!-- Ghost Of Tsushima -->
 
-                <a href="https://ankergames.net/game/ghost-of-tsushima" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/ghost-of-tsushima" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/09-2024/cM8h8jTAgV.webp" alt="Ghost Of Tsushima">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/09-2024/cM8h8jTAgV.webp" alt="Ghost Of Tsushima">
 
                     <div class="game-overlay">
                         <h3>Ghost Of Tsushima</h3>
@@ -980,10 +978,10 @@
 
                 <!-- Tomb Raider -->
 
-                <a href="https://ankergames.net/game/tomb-raider" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/tomb-raider" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/yPqL3XiVbj.webp" alt="Tomb Raider">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/yPqL3XiVbj.webp" alt="Tomb Raider">
 
                     <div class="game-overlay">
                         <h3>Tomb Raider</h3>
@@ -995,11 +993,10 @@
 
                 <!-- Tomb Raider I-III Remastered Starring Lara Croft -->
 
-                <a href="https://ankergames.net/game/tomb-raider-i-iii-remastered-starring-lara-croft" class="game-card"
-                    target="_blank">
+                <a href="https://ankergames.net/game/tomb-raider-i-iii-remastered-starring-lara-croft" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/11-2024/Y6y37xAx98.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/11-2024/Y6y37xAx98.webp"
                         alt="Tomb Raider I-III Remastered">
 
                     <div class="game-overlay">
@@ -1011,10 +1008,10 @@
 
                 <!-- Tomb Raider IV-VI Remastered -->
 
-                <a href="https://ankergames.net/game/tomb-raider-iv-vi-remastered" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/tomb-raider-iv-vi-remastered" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/02-2025/q5qUDPZvmK.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/02-2025/q5qUDPZvmK.webp"
                         alt="Tomb Raider IV-VI Remastered">
 
                     <div class="game-overlay">
@@ -1025,10 +1022,10 @@
 
                 <!-- Tomb Raider: Underworld -->
 
-                <a href="https://ankergames.net/game/tomb-raider-underworld" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/tomb-raider-underworld" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/06-2025/Aug4BsuQ4j.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/06-2025/Aug4BsuQ4j.webp"
                         alt="Tomb Raider: Underworld">
 
                     <div class="game-overlay">
@@ -1039,10 +1036,10 @@
 
                 <!-- Rise of the Tomb Raider -->
 
-                <a href="https://ankergames.net/game/rise-of-the-tomb-raider" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/rise-of-the-tomb-raider" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/CiAwZ49LGI.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/CiAwZ49LGI.webp"
                         alt="Rise of the Tomb Raider">
 
                     <div class="game-overlay">
@@ -1053,10 +1050,10 @@
 
                 <!-- Shadow of the Tomb Raider -->
 
-                <a href="https://ankergames.net/game/shadow-of-the-tomb-raider" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/shadow-of-the-tomb-raider" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/UQcCripC9z.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/UQcCripC9z.webp"
                         alt="Shadow of the Tomb Raider">
 
                     <div class="game-overlay">
@@ -1067,10 +1064,10 @@
 
                 <!-- Batman Arkham Knight -->
 
-                <a href="https://ankergames.net/game/batman-arkham-knight" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/batman-arkham-knight" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/o56iRGG57r.webp" alt="Batman Arkham Knight">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/o56iRGG57r.webp" alt="Batman Arkham Knight">
 
                     <div class="game-overlay">
                         <h3>Batman Arkham Knight</h3>
@@ -1081,10 +1078,10 @@
 
                 <!-- Batman Arkham City -->
 
-                <a href="https://ankergames.net/game/batman-arkham-city" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/batman-arkham-city" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/CtADGo5Qxv.webp" alt="Batman Arkham City">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/CtADGo5Qxv.webp" alt="Batman Arkham City">
 
                     <div class="game-overlay">
                         <h3>Batman Arkham City</h3>
@@ -1094,10 +1091,10 @@
 
                 <!-- Marvel’s Spider-Man Remastered -->
 
-                <a href="https://ankergames.net/game/marvel-s-spider-man-remastered" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/marvel-s-spider-man-remastered" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/3ECY1D63q6.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/3ECY1D63q6.webp"
                         alt="Marvel’s Spider-Man Remastered">
 
                     <div class="game-overlay">
@@ -1108,11 +1105,10 @@
 
                 <!-- Marvel’s Spider-Man Miles Morales -->
 
-                <a href="https://ankergames.net/game/marvel-s-spider-man-miles-morales" class="game-card"
-                    target="_blank">
+                <a href="https://ankergames.net/game/marvel-s-spider-man-miles-morales" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/S4So6ivTUx.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/S4So6ivTUx.webp"
                         alt="Marvel’s Spider-Man Miles Morales">
 
                     <div class="game-overlay">
@@ -1144,9 +1140,9 @@
             <div class="games-grid">
 
                 <!-- The Need for Speed -->
-                <a href="https://gamesnostalgia.com/download/need-for-speed/2478" class="game-card" target="_blank">
+                <a href="https://gamesnostalgia.com/download/need-for-speed/2478" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://upload.wikimedia.org/wikipedia/en/8/85/The_NFS_Video_cover.jpg"
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/8/85/The_NFS_Video_cover.jpg"
                         alt="The Need for Speed">
 
                     <div class="game-overlay">
@@ -1156,9 +1152,9 @@
                 </a>
 
                 <!-- Need for Speed II: Special Edition -->
-                <a href="https://gamesnostalgia.com/download/need-for-speed-ii/3280" class="game-card" target="_blank">
+                <a href="https://gamesnostalgia.com/download/need-for-speed-ii/3280" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://cdn2.steamgriddb.com/thumb/831e8bf2c62766649e973450be754d86.jpg"
+                    <img loading="lazy" decoding="async" src="https://cdn2.steamgriddb.com/thumb/831e8bf2c62766649e973450be754d86.jpg"
                         alt="Need for Speed II: Special Edition">
 
                     <div class="game-overlay">
@@ -1168,10 +1164,9 @@
                 </a>
 
                 <!-- Need for Speed III: Hot Pursuit -->
-                <a href="https://gamesnostalgia.com/download/need-for-speed-iii-hot-pursuit/6594" class="game-card"
-                    target="_blank">
+                <a href="https://gamesnostalgia.com/download/need-for-speed-iii-hot-pursuit/6594" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://upload.wikimedia.org/wikipedia/en/a/a6/NFS_III_Hot_Pursuit_%28PC%2C_US%29_cover_art.jpg?_=20071114152937"
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/a/a6/NFS_III_Hot_Pursuit_%28PC%2C_US%29_cover_art.jpg?_=20071114152937"
                         alt="Need for Speed III: Hot Pursuit">
 
                     <div class="game-overlay">
@@ -1181,9 +1176,9 @@
                 </a>
 
                 <!-- Need for Speed: High Stakes -->
-                <a href="https://www.bestoldgames.net/need-for-speed-high-stakes" class="game-card" target="_blank">
+                <a href="https://www.bestoldgames.net/need-for-speed-high-stakes" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://pcgames9505.weebly.com/uploads/1/0/2/1/102119388/highstakescover_orig.jpg"
+                    <img loading="lazy" decoding="async" src="https://pcgames9505.weebly.com/uploads/1/0/2/1/102119388/highstakescover_orig.jpg"
                         alt="Need for Speed: High Stakes">
 
                     <div class="game-overlay">
@@ -1192,10 +1187,9 @@
                 </a>
 
                 <!-- Need for Speed: Porsche Unleashed -->
-                <a href="https://www.bestoldgames.net/need-for-speed-porsche-unleashed" class="game-card"
-                    target="_blank">
+                <a href="https://www.bestoldgames.net/need-for-speed-porsche-unleashed" class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9bt7.jpg"
+                    <img loading="lazy" decoding="async" src="https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9bt7.jpg"
                         alt="Need for Speed: Porsche Unleashed">
 
                     <div class="game-overlay">
@@ -1206,10 +1200,10 @@
 
                 <!-- Need for Speed: Hot Pursuit 2 -->
 
-                <a href="https://www.bestoldgames.net/need-for-speed-hot-pursuit-2" class="game-card" target="_blank">
+                <a href="https://www.bestoldgames.net/need-for-speed-hot-pursuit-2" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/30/NFS_Hot_Pursuit_2_box_art.jpg/250px-NFS_Hot_Pursuit_2_box_art.jpg"
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/thumb/3/30/NFS_Hot_Pursuit_2_box_art.jpg/250px-NFS_Hot_Pursuit_2_box_art.jpg"
                         alt="Need for Speed: Hot Pursuit 2">
 
                     <div class="game-overlay">
@@ -1219,10 +1213,10 @@
                 </a>
                 <!-- Need for Speed: Underground -->
 
-                <a href="https://www.bestoldgames.net/need-for-speed-underground" class="game-card" target="_blank">
+                <a href="https://www.bestoldgames.net/need-for-speed-underground" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/5/52/Need_for_Speed_Underground_cover.jpg/250px-Need_for_Speed_Underground_cover.jpg"
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/thumb/5/52/Need_for_Speed_Underground_cover.jpg/250px-Need_for_Speed_Underground_cover.jpg"
                         alt="Need for Speed: Underground">
 
                     <div class="game-overlay">
@@ -1233,10 +1227,10 @@
 
                 <!-- Need for Speed: Underground 2 -->
 
-                <a href="https://archive.org/details/need-for-speed-underground-2_202512" class="game-card" target="_blank">
+                <a href="https://archive.org/details/need-for-speed-underground-2_202512" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://upload.wikimedia.org/wikipedia/en/1/10/Nfsu2-win-cover.jpg"
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/1/10/Nfsu2-win-cover.jpg"
                         alt="Need for Speed: Underground 2">
 
                     <div class="game-overlay">
@@ -1248,10 +1242,10 @@
 
                 <!-- Need for Speed: Most Wanted -->
 
-                <a href="https://oldgamesdownload.com/file/5688-2/" class="game-card" target="_blank">
+                <a href="https://oldgamesdownload.com/file/5688-2/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://preview.redd.it/need-for-speed-most-wanted-cover-4k-upscale-v0-jcd0799d5vd21.jpg?width=640&crop=smart&auto=webp&s=b4a2c6db7c42e18054c98acae11a84418b317a23"
+                    <img loading="lazy" decoding="async" src="https://preview.redd.it/need-for-speed-most-wanted-cover-4k-upscale-v0-jcd0799d5vd21.jpg?width=640&crop=smart&auto=webp&s=b4a2c6db7c42e18054c98acae11a84418b317a23"
                         alt="Need for Speed: Most Wanted">
 
                     <div class="game-overlay">
@@ -1263,10 +1257,10 @@
 
                 <!-- Need for Speed: Carbon -->
 
-                <a href="https://oldgamesdownload.com/file/8440-2/" class="game-card" target="_blank">
+                <a href="https://oldgamesdownload.com/file/8440-2/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://i.etsystatic.com/40271594/r/il/16f42b/5679241909/il_570xN.5679241909_1u84.jpg"
+                    <img loading="lazy" decoding="async" src="https://i.etsystatic.com/40271594/r/il/16f42b/5679241909/il_570xN.5679241909_1u84.jpg"
                         alt="Need for Speed: Carbon">
 
                     <div class="game-overlay">
@@ -1278,10 +1272,10 @@
 
                 <!-- Need for Speed: ProStreet -->
 
-                <a href="https://oldgamesdownload.com/file/9338-2/" class="game-card" target="_blank">
+                <a href="https://oldgamesdownload.com/file/9338-2/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://upload.wikimedia.org/wikipedia/ru/thumb/a/ae/NFS-ProStreet-Front.jpg/330px-NFS-ProStreet-Front.jpg"
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/ru/thumb/a/ae/NFS-ProStreet-Front.jpg/330px-NFS-ProStreet-Front.jpg"
                         alt="Need for Speed: ProStreet">
 
                     <div class="game-overlay">
@@ -1293,11 +1287,10 @@
 
                 <!-- Need for Speed: Undercover  -->
 
-                <a href="https://oceansofgamess.com/need-speed-undercover-free-download/" class="game-card"
-                    target="_blank">
+                <a href="https://oceansofgamess.com/need-speed-undercover-free-download/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://upload.wikimedia.org/wikipedia/en/d/d2/Need_for_Speed_Undercover_cover.jpg"
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/d/d2/Need_for_Speed_Undercover_cover.jpg"
                         alt="Need for Speed: Undercover ">
 
                     <div class="game-overlay">
@@ -1309,11 +1302,10 @@
 
                 <!-- Need for Speed: Shift -->
 
-                <a href="https://oceansofgamess.com/need-speed-shift-pc-game-free-download/" class="game-card"
-                    target="_blank">
+                <a href="https://oceansofgamess.com/need-speed-shift-pc-game-free-download/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://preview.redd.it/opinions-on-shift-shift-2-v0-kz1wjgx8kctd1.jpeg?width=640&crop=smart&auto=webp&s=13f35728c2b12746e5c523fc46595903c7386443"
+                    <img loading="lazy" decoding="async" src="https://preview.redd.it/opinions-on-shift-shift-2-v0-kz1wjgx8kctd1.jpeg?width=640&crop=smart&auto=webp&s=13f35728c2b12746e5c523fc46595903c7386443"
                         alt="Need for Speed: Shift">
 
                     <div class="game-overlay">
@@ -1325,11 +1317,10 @@
 
                 <!-- Need for Speed: Nitro -->
 
-                <a href="https://www.muhammadniaz.net/2014/08/31/need-for-speed-nitro-1/" class="game-card"
-                    target="_blank">
+                <a href="https://www.muhammadniaz.net/2014/08/31/need-for-speed-nitro-1/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://upload.wikimedia.org/wikipedia/en/0/0b/NFS_Nitro_Wii_cover_art.jpg"
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/0/0b/NFS_Nitro_Wii_cover_art.jpg"
                         alt="Need for Speed: Nitro">
 
                     <div class="game-overlay">
@@ -1342,10 +1333,10 @@
                 <!-- Need for Speed: World -->
 
                 <a href="https://oceansofgamess.com/need-speed-world-2010-offline-server-free-download/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/d/d6/Need-for-Speed-World.jpg/250px-Need-for-Speed-World.jpg"
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/thumb/d/d6/Need-for-Speed-World.jpg/250px-Need-for-Speed-World.jpg"
                         alt="Need for Speed: World">
 
                     <div class="game-overlay">
@@ -1355,10 +1346,10 @@
                 </a>
                 <!-- Need For Speed Hot Pursuit -->
 
-                <a href="https://ankergames.net/game/need-for-speed-hot-pursuit" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/need-for-speed-hot-pursuit" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/KCFYiuI4Ue.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/KCFYiuI4Ue.webp"
                         alt="Need For Speed Hot Pursuit">
 
                     <div class="game-overlay">
@@ -1370,11 +1361,10 @@
 
                 <!-- Need for Speed Shift 2 Unleashed -->
 
-                <a href="https://oceansofgamess.com/need-speed-shift-2-unleashed-free-download/" class="game-card"
-                    target="_blank">
+                <a href="https://oceansofgamess.com/need-speed-shift-2-unleashed-free-download/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://m.media-amazon.com/images/M/MV5BNGRlZTk2MTEtYzg0Zi00YmRkLWIxODAtYTljMDM2MjE1MWZlXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                    <img loading="lazy" decoding="async" src="https://m.media-amazon.com/images/M/MV5BNGRlZTk2MTEtYzg0Zi00YmRkLWIxODAtYTljMDM2MjE1MWZlXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
                         alt="Need for Speed Shift 2 Unleashed">
 
                     <div class="game-overlay">
@@ -1385,10 +1375,10 @@
 
                 <!-- Need for Speed: The Run -->
 
-                <a href="https://ankergames.net/game/need-for-speed-the-run" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/need-for-speed-the-run" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/GW8YWShRVH.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/GW8YWShRVH.webp"
                         alt="Need for Speed: The Run">
 
                     <div class="game-overlay">
@@ -1399,10 +1389,10 @@
 
                 <!-- Need for Speed: Most Wanted -->
 
-                <a href="https://ankergames.net/game/need-for-speed-most-wanted" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/need-for-speed-most-wanted" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/xRuHLIAYFA.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/xRuHLIAYFA.webp"
                         alt="Need for Speed: Most Wanted">
 
                     <div class="game-overlay">
@@ -1413,10 +1403,10 @@
 
                 <!-- Need for Speed: Rivals -->
 
-                <a href="https://ankergames.net/game/need-for-speed-rivals" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/need-for-speed-rivals" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/11-2024/iXcqMbBzTX.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/11-2024/iXcqMbBzTX.webp"
                         alt="Need for Speed: Rivals">
 
                     <div class="game-overlay">
@@ -1428,24 +1418,24 @@
                 <!-- Need for Speed -->
 
                 <a href="https://filecr.com/pc-games/need-for-speed-free-download-for-pc-0006/?id=523447360000"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://i.etsystatic.com/40271594/r/il/6205a5/4647604401/il_fullxfull.4647604401_bs5i.jpg"
+                    <img loading="lazy" decoding="async" src="https://i.etsystatic.com/40271594/r/il/6205a5/4647604401/il_fullxfull.4647604401_bs5i.jpg"
                         alt="Need for Speed 2015">
 
                     <div class="game-overlay">
-                        <h3>GAME_NAME_HERE 2015</h3>
+                        <h3>Need for Speed (2015)</h3>
                     </div>
 
                 </a>
 
                 <!-- Need for Speed: Payback -->
 
-                <a href="https://ankergames.net/game/need-for-speed-payback" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/need-for-speed-payback" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/YPrMCRYlYC.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/YPrMCRYlYC.webp"
                         alt="Need for Speed: Payback">
 
                     <div class="game-overlay">
@@ -1456,10 +1446,10 @@
 
                 <!-- Need for Speed: Heat -->
 
-                <a href="https://ankergames.net/game/need-for-speed-heat" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/need-for-speed-heat" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/tTX3Qzefl4.webp" alt="Need for Speed: Heat">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/tTX3Qzefl4.webp" alt="Need for Speed: Heat">
 
                     <div class="game-overlay">
                         <h3>Need for Speed: Heat</h3>
@@ -1469,11 +1459,10 @@
 
                 <!-- Need for Speed: Hot Pursuit Remastered -->
 
-                <a href="https://ankergames.net/game/need-for-speed-hot-pursuit-remastered" class="game-card"
-                    target="_blank">
+                <a href="https://ankergames.net/game/need-for-speed-hot-pursuit-remastered" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/11-2025/zIaSOOKwnk.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/11-2025/zIaSOOKwnk.webp"
                         alt="Need for Speed: Hot Pursuit Remastered">
 
                     <div class="game-overlay">
@@ -1485,10 +1474,10 @@
                 <!-- Need for Speed: Unbound -->
 
                 <a href="https://www.mediafire.com/file/baqg2t7jsxx5u3m/Need_for_Speed_Unbound_Repack.torrent/file"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/d/db/Need_for_Speed_Unbound.png/250px-Need_for_Speed_Unbound.png"
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/thumb/d/db/Need_for_Speed_Unbound.png/250px-Need_for_Speed_Unbound.png"
                         alt="Need for Speed: Unbound">
 
                     <div class="game-overlay">
@@ -1521,10 +1510,10 @@
 
                 <!-- The Evil Within 2 -->
 
-                <a href="https://ankergames.net/game/the-evil-within-2" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/the-evil-within-2" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/1zHqTprNRH.webp" alt="The Evil Within 2">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/1zHqTprNRH.webp" alt="The Evil Within 2">
 
                     <div class="game-overlay">
                         <h3>The Evil Within 2</h3>
@@ -1533,10 +1522,10 @@
                 </a>
                 <!-- SILENT HILL f -->
 
-                <a href="https://ankergames.net/game/silent-hill-f" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/silent-hill-f" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/09-2025/2BQbwHnAKp.webp" alt="SILENT HILL f">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/09-2025/2BQbwHnAKp.webp" alt="SILENT HILL f">
 
                     <div class="game-overlay">
                         <h3>SILENT HILL f</h3>
@@ -1546,10 +1535,10 @@
 
                 <!-- Resident Evil Village -->
 
-                <a href="https://ankergames.net/game/resident-evil-village" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/resident-evil-village" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/11-2024/crX5wj6Cfw.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/11-2024/crX5wj6Cfw.webp"
                         alt="Resident Evil Village">
 
                     <div class="game-overlay">
@@ -1560,10 +1549,10 @@
 
                 <!-- Pacify -->
 
-                <a href="https://ankergames.net/game/pacify" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/pacify" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/VF9D3YFDeN.webp" alt="Pacify">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/VF9D3YFDeN.webp" alt="Pacify">
 
                     <div class="game-overlay">
                         <h3>Pacify</h3>
@@ -1573,10 +1562,10 @@
 
                 <!-- DEVOUR -->
 
-                <a href="https://ankergames.net/game/devour" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/devour" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/11-2024/k3aJOXZ7HM.webp" alt="DEVOUR">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/11-2024/k3aJOXZ7HM.webp" alt="DEVOUR">
 
                     <div class="game-overlay">
                         <h3>DEVOUR</h3>
@@ -1588,10 +1577,10 @@
 
                 <!-- R.E.P.O -->
 
-                <a href="https://ankergames.net/game/r-e-p-o" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/r-e-p-o" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/02-2025/nckvIRSHDS.webp" alt="R.E.P.O">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/02-2025/nckvIRSHDS.webp" alt="R.E.P.O">
 
                     <div class="game-overlay">
                         <h3>R.E.P.O</h3>
@@ -1601,11 +1590,10 @@
 
                 <!-- Fears to Fathom - Woodbury Getaway -->
 
-                <a href="https://ankergames.net/game/fears-to-fathom-woodbury-getaway" class="game-card"
-                    target="_blank">
+                <a href="https://ankergames.net/game/fears-to-fathom-woodbury-getaway" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/06-2026/fears-to-fathom-woodbury-getaway-poster_rtVKqY_1781164893.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/06-2026/fears-to-fathom-woodbury-getaway-poster_rtVKqY_1781164893.webp"
                         alt="Fears to Fathom - Woodbury Getaway">
 
                     <div class="game-overlay">
@@ -1616,11 +1604,10 @@
 
                 <!-- Fears to Fathom - Ironbark Lookout -->
 
-                <a href="https://ankergames.net/game/fears-to-fathom-ironbark-lookout" class="game-card"
-                    target="_blank">
+                <a href="https://ankergames.net/game/fears-to-fathom-ironbark-lookout" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/05-2026/fears-to-fathom-ironbark-lookout-poster_8EO6Ec_1779804534.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/05-2026/fears-to-fathom-ironbark-lookout-poster_8EO6Ec_1779804534.webp"
                         alt="Fears to Fathom - Ironbark Lookout">
 
                     <div class="game-overlay">
@@ -1631,11 +1618,10 @@
 
                 <!-- Game Card -->
 
-                <a href="https://ankergames.net/game/fears-to-fathom-norwood-hitchhike" class="game-card"
-                    target="_blank">
+                <a href="https://ankergames.net/game/fears-to-fathom-norwood-hitchhike" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/03-2026/fears-to-fathom-norwood-hitchhike-poster_1VdWOQ_1773663261.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/03-2026/fears-to-fathom-norwood-hitchhike-poster_1VdWOQ_1773663261.webp"
                         alt="Fears to Fathom - Norwood Hitchhike">
 
                     <div class="game-overlay">
@@ -1646,10 +1632,10 @@
 
                 <!-- Little Nightmares III -->
 
-                <a href="https://ankergames.net/game/little-nightmares-iii" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/little-nightmares-iii" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2025/OAne1zTVox.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2025/OAne1zTVox.webp"
                         alt="Little Nightmares III">
 
                     <div class="game-overlay">
@@ -1660,10 +1646,10 @@
 
                 <!-- Grounded 2 -->
 
-                <a href="https://ankergames.net/game/grounded-2" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/grounded-2" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/07-2025/7IIXCfCrP7.webp" alt="Grounded 2">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/07-2025/7IIXCfCrP7.webp" alt="Grounded 2">
 
                     <div class="game-overlay">
                         <h3>Grounded 2</h3>
@@ -1673,10 +1659,10 @@
 
                 <!-- Choo-Choo Charles -->
 
-                <a href="https://ankergames.net/game/choo-choo-charles" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/choo-choo-charles" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/11-2024/1X3vOEAEgg.webp" alt="Choo-Choo Charles">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/11-2024/1X3vOEAEgg.webp" alt="Choo-Choo Charles">
 
                     <div class="game-overlay">
                         <h3>Choo-Choo Charles</h3>
@@ -1686,10 +1672,10 @@
 
                 <!-- Five Nights at Freddy’s 4 -->
 
-                <a href="https://ankergames.net/game/five-nights-at-freddy-s-4" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/five-nights-at-freddy-s-4" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/11-2024/YkrHXW4vNG.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/11-2024/YkrHXW4vNG.webp"
                         alt="Five Nights at Freddy’s 4">
 
                     <div class="game-overlay">
@@ -1700,10 +1686,10 @@
 
                 <!-- The Walking Dead -->
 
-                <a href="https://ankergames.net/game/the-walking-dead" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/the-walking-dead" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/03-2026/the-walking-dead-poster_Sgt5j1_1773402818.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/03-2026/the-walking-dead-poster_Sgt5j1_1773402818.webp"
                         alt="The Walking Dead">
 
                     <div class="game-overlay">
@@ -1714,10 +1700,10 @@
 
                 <!-- Friday the 13th: The Game -->
 
-                <a href="https://ankergames.net/game/friday-the-13th-the-game" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/friday-the-13th-the-game" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/11-2024/mtiBbXf2B8.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/11-2024/mtiBbXf2B8.webp"
                         alt="Friday the 13th: The Game">
 
                     <div class="game-overlay">
@@ -1751,10 +1737,10 @@
 
                 <!-- Counter-Strike: Source -->
 
-                <a href="https://ankergames.net/game/counter-strike-source" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/counter-strike-source" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/07-2025/SnFueofqqS.webp"
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/07-2025/SnFueofqqS.webp"
                         alt="Counter-Strike: Source">
 
                     <div class="game-overlay">
@@ -1766,10 +1752,10 @@
 
                 <!-- Call of Duty Modern Warfare Remastered 2017 -->
 
-                <a href="https://ankergames.net/game/call-of-duty-modern-warfare-remastered-2017" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/call-of-duty-modern-warfare-remastered-2017" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/04-2025/LRumHPF5M5.webp" alt="Call of Duty Modern Warfare Remastered 2017">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/04-2025/LRumHPF5M5.webp" alt="Call of Duty Modern Warfare Remastered 2017">
 
                     <div class="game-overlay">
                         <h3>Call of Duty Modern Warfare Remastered 2017</h3>
@@ -1780,10 +1766,10 @@
 
                 <!-- Call of Duty: Modern Warfare II -->
 
-                <a href="https://ankergames.net/game/call-of-duty-modern-warfare-ii" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/call-of-duty-modern-warfare-ii" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/05-2025/WF11o1pUze.webp" alt="Call of Duty: Modern Warfare II">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/05-2025/WF11o1pUze.webp" alt="Call of Duty: Modern Warfare II">
 
                     <div class="game-overlay">
                         <h3>Call of Duty: Modern Warfare II</h3>
@@ -1793,10 +1779,10 @@
 
                 <!-- Call of Duty Black Ops III -->
 
-                <a href="https://ankergames.net/game/call-of-duty-black-ops-iii" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/call-of-duty-black-ops-iii" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/TZAkOaaYO3.webp" alt="Call of Duty Black Ops III">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/TZAkOaaYO3.webp" alt="Call of Duty Black Ops III">
 
                     <div class="game-overlay">
                         <h3>Call of Duty Black Ops III</h3>
@@ -1806,10 +1792,10 @@
 
                 <!-- Call of Duty Black Ops II -->
 
-                <a href="https://ankergames.net/game/call-of-duty-black-ops-ii" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/call-of-duty-black-ops-ii" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/eKFU983muV.webp" alt="Call of Duty Black Ops II">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/eKFU983muV.webp" alt="Call of Duty Black Ops II">
 
                     <div class="game-overlay">
                         <h3>Call of Duty Black Ops II</h3>
@@ -1819,10 +1805,10 @@
 
                 <!-- Call of Duty World at War -->
 
-                <a href="https://ankergames.net/game/call-of-duty-world-at-war" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/call-of-duty-world-at-war" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/VuI0yw3bkt.webp" alt="Call of Duty World at War">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/VuI0yw3bkt.webp" alt="Call of Duty World at War">
 
                     <div class="game-overlay">
                         <h3>Call of Duty World at War</h3>
@@ -1832,10 +1818,10 @@
 
                 <!-- Call of Duty Modern Warfare 3 -->
 
-                <a href="https://ankergames.net/game/call-of-duty-modern-warfare-3" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/call-of-duty-modern-warfare-3" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/HduoszOyon.webp" alt="Call of Duty Modern Warfare 3">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/HduoszOyon.webp" alt="Call of Duty Modern Warfare 3">
 
                     <div class="game-overlay">
                         <h3>Call of Duty Modern Warfare 3</h3>
@@ -1845,10 +1831,10 @@
 
                 <!-- Call of Duty: Ghosts -->
 
-                <a href="https://ankergames.net/game/call-of-duty-ghosts" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/call-of-duty-ghosts" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/q3wsI3Sou4.webp" alt="Call of Duty: Ghosts">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/q3wsI3Sou4.webp" alt="Call of Duty: Ghosts">
 
                     <div class="game-overlay">
                         <h3>Call of Duty: Ghosts</h3>
@@ -1858,10 +1844,10 @@
 
                 <!-- Battlefield 4 -->
 
-                <a href="https://ankergames.net/game/battlefield-4-2" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/battlefield-4-2" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/05-2025/M6R18lGiWr.webp" alt="Battlefield 4">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/05-2025/M6R18lGiWr.webp" alt="Battlefield 4">
 
                     <div class="game-overlay">
                         <h3>Battlefield 4</h3>
@@ -1871,10 +1857,10 @@
 
                 <!-- Battlefield V -->
 
-                <a href="https://ankergames.net/game/battlefield-v" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/battlefield-v" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/nCuJx8peBl.webp" alt="Battlefield V">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/nCuJx8peBl.webp" alt="Battlefield V">
 
                     <div class="game-overlay">
                         <h3>Battlefield V</h3>
@@ -1884,10 +1870,10 @@
 
                 <!-- Battlefield: Bad Company 2 -->
 
-                <a href="https://ankergames.net/game/battlefield-bad-company-2" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/battlefield-bad-company-2" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/12-2024/0SAzlwnaK0.webp" alt="Battlefield: Bad Company 2">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/12-2024/0SAzlwnaK0.webp" alt="Battlefield: Bad Company 2">
 
                     <div class="game-overlay">
                         <h3>Battlefield: Bad Company 2</h3>
@@ -1897,10 +1883,10 @@
 
                 <!-- Arma 3 -->
 
-                <a href="https://ankergames.net/game/arma-3" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/arma-3" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/11-2024/tjshWJKfZY.webp" alt="Arma 3">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/11-2024/tjshWJKfZY.webp" alt="Arma 3">
 
                     <div class="game-overlay">
                         <h3>Arma 3</h3>
@@ -1910,10 +1896,10 @@
 
                 <!-- Escape from Tarkov -->
 
-                <a href="https://ankergames.net/game/escape-from-tarkov" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/escape-from-tarkov" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/01-2026/OgEiqu3VR0.webp" alt="Escape from Tarkov">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/01-2026/OgEiqu3VR0.webp" alt="Escape from Tarkov">
 
                     <div class="game-overlay">
                         <h3>Escape from Tarkov</h3>
@@ -1923,10 +1909,10 @@
 
                 <!-- Ready or Not -->
 
-                <a href="https://ankergames.net/game/ready-or-not" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/ready-or-not" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/ojGctAVWMo.webp" alt="Ready or Not">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/ojGctAVWMo.webp" alt="Ready or Not">
 
                     <div class="game-overlay">
                         <h3>Ready or Not</h3>
@@ -1936,10 +1922,10 @@
 
                 <!-- Sniper Elite 4 -->
 
-                <a href="https://ankergames.net/game/sniper-elite-4" class="game-card" target="_blank">
+                <a href="https://ankergames.net/game/sniper-elite-4" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://ankergames.net/uploads/poster/10-2024/CS71YZo6pM.webp" alt="Sniper Elite 4">
+                    <img loading="lazy" decoding="async" src="https://ankergames.net/uploads/poster/10-2024/CS71YZo6pM.webp" alt="Sniper Elite 4">
 
                     <div class="game-overlay">
                         <h3>Sniper Elite 4</h3>
@@ -1974,8 +1960,6 @@
                 Discover the hottest Android games trending right now, from chart-topping releases to fan-favorite
                 titles played by millions worldwide.
             </p>
-            <div class="slider-hint left">❮</div>
-            <div class="slider-hint right">❯</div>
 
             <div class="games-grid" id="android-slider">
 
@@ -1983,10 +1967,10 @@
                 <!-- GRID Autosport -->
 
                 <a href="https://apkvision.org/games/racing/grid-autosport-apk-4-1646/download/v1.10.2rc1-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://wallpapers.com/images/featured/android-grid-autosport-background-urbtasc16jqepow0.jpg"
+                    <img loading="lazy" decoding="async" src="https://wallpapers.com/images/featured/android-grid-autosport-background-urbtasc16jqepow0.jpg"
                         alt="GRID Autosport">
                         
 
@@ -1997,11 +1981,10 @@
                 </a>
                 <!-- Wreckfest -->
 
-                <a href="https://apkvision.org/games/racing/wreckfest-102626/download/v1.0.111-apk/" class="game-card"
-                    target="_blank">
+                <a href="https://apkvision.org/games/racing/wreckfest-102626/download/v1.0.111-apk/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://store-images.s-microsoft.com/image/apps.7547.14332297921578795.562a392c-3a08-445b-92da-8feef33330fd.5329fa36-9970-4f0f-8a2d-87f19353d4b4"
+                    <img loading="lazy" decoding="async" src="https://store-images.s-microsoft.com/image/apps.7547.14332297921578795.562a392c-3a08-445b-92da-8feef33330fd.5329fa36-9970-4f0f-8a2d-87f19353d4b4"
                         alt="Wreckfest">
 
                     <div class="game-overlay">
@@ -2013,11 +1996,11 @@
                 <!-- Total War: Medieval II -->
 
                 <a href="https://apkvision.org/games/strategy/total-war-medieval-2-apk-9-99021/download/v1.4.1rc5-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
 
                     <!-- Cover Image -->
-                    <img src="https://m.media-amazon.com/images/M/MV5BZjcyNDNkZDItMzU2OC00ZTAxLTljM2QtMmUxZDU0Nzc1OTg4XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                    <img loading="lazy" decoding="async" src="https://m.media-amazon.com/images/M/MV5BZjcyNDNkZDItMzU2OC00ZTAxLTljM2QtMmUxZDU0Nzc1OTg4XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
                         alt="Total War: Medieval II">
 
                     <div class="game-overlay">
@@ -2028,10 +2011,10 @@
                 <!-- Company of Heroes -->
 
                 <a href="https://apkvision.org/games/strategy/company-of-heroes-apk-9-68891/download/v1.7.1rc5-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://m.media-amazon.com/images/M/MV5BZTAzODA4ZDUtZWVmYi00ZDI5LWIxNWQtYWEyZjA4NTdiOWVjXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                    <img loading="lazy" decoding="async" src="https://m.media-amazon.com/images/M/MV5BZTAzODA4ZDUtZWVmYi00ZDI5LWIxNWQtYWEyZjA4NTdiOWVjXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
                         alt="Company of Heroes">
 
                     <div class="game-overlay">
@@ -2042,10 +2025,10 @@
                 <!-- XCOM 2 Collection -->
 
                 <a href="https://apkvision.org/games/strategy/xcom-2-collection-apk-6-83520/download/v1.5.5rc2-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://cdn1.epicgames.com/offer/7ec453d446194b8f8afe82aaa9561211/XCOM2_Collection_Set_Up_Assets_1200x1600_PPI_1200x1600-6c017afa770cf91fd3d0c2ec8742dce1"
+                    <img loading="lazy" decoding="async" src="https://cdn1.epicgames.com/offer/7ec453d446194b8f8afe82aaa9561211/XCOM2_Collection_Set_Up_Assets_1200x1600_PPI_1200x1600-6c017afa770cf91fd3d0c2ec8742dce1"
                         alt="XCOM 2 Collection">
 
                     <div class="game-overlay">
@@ -2055,11 +2038,10 @@
                 </a>
                 <!-- Northgard -->
 
-                <a href="https://apkvision.org/games/strategy/northgard-85155/download/v2.2.3-apk/" class="game-card"
-                    target="_blank">
+                <a href="https://apkvision.org/games/strategy/northgard-85155/download/v2.2.3-apk/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://upload.wikimedia.org/wikipedia/en/0/07/Northgard_cover_art.jpg" alt="Northgard">
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/0/07/Northgard_cover_art.jpg" alt="Northgard">
 
                     <div class="game-overlay">
                         <h3>Northgard</h3>
@@ -2069,10 +2051,10 @@
                 <!-- Titan Quest: Ultimate Edition -->
 
                 <a href="https://apkvision.org/games/role-playing/titan-quest-ultimate-edition-114581/download/v3.0.5364-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://cdn-bgp.bluestacks.com/BGP/us/gametiles_com.hg.titanquestultimate.jpg"
+                    <img loading="lazy" decoding="async" src="https://cdn-bgp.bluestacks.com/BGP/us/gametiles_com.hg.titanquestultimate.jpg"
                         alt="Titan Quest: Ultimate Edition">
 
                     <div class="game-overlay">
@@ -2082,11 +2064,10 @@
                 </a>
                 <!-- Pascal's Wager -->
 
-                <a href="https://apkvision.org/games/action/pascals-wager-65496/download/v1.6.8-apk/" class="game-card"
-                    target="_blank">
+                <a href="https://apkvision.org/games/action/pascals-wager-65496/download/v1.6.8-apk/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://siteres.ztgame.com/upload/annunciation/images/2020-08/197223427409146666.jpg"
+                    <img loading="lazy" decoding="async" src="https://siteres.ztgame.com/upload/annunciation/images/2020-08/197223427409146666.jpg"
                         alt="Pascal's Wager">
 
                     <div class="game-overlay">
@@ -2097,10 +2078,10 @@
                 <!-- Little Nightmares -->
 
                 <a href="https://apkvision.org/games/adventure/very-little-nightmares-58527/download/v1.2.6-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://m.media-amazon.com/images/M/MV5BYjdhNzIzZmEtOTJkNy00ZTc1LWEwOTQtNWFhZmYzNzEzMzQ1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                    <img loading="lazy" decoding="async" src="https://m.media-amazon.com/images/M/MV5BYjdhNzIzZmEtOTJkNy00ZTc1LWEwOTQtNWFhZmYzNzEzMzQ1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
                         alt="Little Nightmares">
 
                     <div class="game-overlay">
@@ -2111,10 +2092,10 @@
                 <!-- Death Road to Canada -->
 
                 <a href="https://apkvision.org/games/other/death-road-to-canada-load-13426/download/v1.8.2-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://cdn.mobygames.com/1ce5d026-abf8-11ed-ac61-02420a00012e.webp"
+                    <img loading="lazy" decoding="async" src="https://cdn.mobygames.com/1ce5d026-abf8-11ed-ac61-02420a00012e.webp"
                         alt="Death Road to Canada">
 
                     <div class="game-overlay">
@@ -2125,10 +2106,10 @@
                 <!-- This War of Mine -->
 
                 <a href="https://apkvision.org/games/puzzle/this-war-of-mine-apk-1-4774/download/v1.6.9-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://11bitstudios.com/wp-content/uploads/2021/03/Game_Cover_TWOM3.jpg"
+                    <img loading="lazy" decoding="async" src="https://11bitstudios.com/wp-content/uploads/2021/03/Game_Cover_TWOM3.jpg"
                         alt="This War of Mine">
 
                     <div class="game-overlay">
@@ -2138,11 +2119,10 @@
                 </a>
                 <!-- Dysmantle -->
 
-                <a href="https://apkvision.org/games/action/dysmantle-98110/download/v1.4.1.12-apk/" class="game-card"
-                    target="_blank">
+                <a href="https://apkvision.org/games/action/dysmantle-98110/download/v1.4.1.12-apk/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://cdn.loaded.com/media/catalog/product/c/a/capsule_616x353_6_3_.jpg"
+                    <img loading="lazy" decoding="async" src="https://cdn.loaded.com/media/catalog/product/c/a/capsule_616x353_6_3_.jpg"
                         alt="Dysmantle">
 
                     <div class="game-overlay">
@@ -2153,10 +2133,10 @@
                 <!-- Download Human: Fall Flat -->
 
                 <a href="https://apkvision.org/games/adventure/human-fall-flat-apk-2-39274/download/v2.6-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://fanatical.imgix.net/product/original/c61606ef-a84e-4756-8c4a-abdcb1fb45d0.jpeg?auto=compress,format&w=870&fit=crop&h=489"
+                    <img loading="lazy" decoding="async" src="https://fanatical.imgix.net/product/original/c61606ef-a84e-4756-8c4a-abdcb1fb45d0.jpeg?auto=compress,format&w=870&fit=crop&h=489"
                         alt="Download Human: Fall Flat">
 
                     <div class="game-overlay">
@@ -2174,10 +2154,10 @@
                 <!-- GRID Autosport -->
 
                 <a href="https://apkvision.org/games/racing/grid-autosport-apk-4-1646/download/v1.10.2rc1-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://wallpapers.com/images/featured/android-grid-autosport-background-urbtasc16jqepow0.jpg"
+                    <img loading="lazy" decoding="async" src="https://wallpapers.com/images/featured/android-grid-autosport-background-urbtasc16jqepow0.jpg"
                         alt="GRID Autosport">
 
                     <div class="game-overlay">
@@ -2187,11 +2167,10 @@
                 </a>
                 <!-- Wreckfest -->
 
-                <a href="https://apkvision.org/games/racing/wreckfest-102626/download/v1.0.111-apk/" class="game-card"
-                    target="_blank">
+                <a href="https://apkvision.org/games/racing/wreckfest-102626/download/v1.0.111-apk/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://store-images.s-microsoft.com/image/apps.7547.14332297921578795.562a392c-3a08-445b-92da-8feef33330fd.5329fa36-9970-4f0f-8a2d-87f19353d4b4"
+                    <img loading="lazy" decoding="async" src="https://store-images.s-microsoft.com/image/apps.7547.14332297921578795.562a392c-3a08-445b-92da-8feef33330fd.5329fa36-9970-4f0f-8a2d-87f19353d4b4"
                         alt="Wreckfest">
 
                     <div class="game-overlay">
@@ -2203,11 +2182,11 @@
                 <!-- Total War: Medieval II -->
 
                 <a href="https://apkvision.org/games/strategy/total-war-medieval-2-apk-9-99021/download/v1.4.1rc5-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
 
                     <!-- Cover Image -->
-                    <img src="https://m.media-amazon.com/images/M/MV5BZjcyNDNkZDItMzU2OC00ZTAxLTljM2QtMmUxZDU0Nzc1OTg4XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                    <img loading="lazy" decoding="async" src="https://m.media-amazon.com/images/M/MV5BZjcyNDNkZDItMzU2OC00ZTAxLTljM2QtMmUxZDU0Nzc1OTg4XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
                         alt="Total War: Medieval II">
 
                     <div class="game-overlay">
@@ -2218,10 +2197,10 @@
                 <!-- Company of Heroes -->
 
                 <a href="https://apkvision.org/games/strategy/company-of-heroes-apk-9-68891/download/v1.7.1rc5-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://m.media-amazon.com/images/M/MV5BZTAzODA4ZDUtZWVmYi00ZDI5LWIxNWQtYWEyZjA4NTdiOWVjXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                    <img loading="lazy" decoding="async" src="https://m.media-amazon.com/images/M/MV5BZTAzODA4ZDUtZWVmYi00ZDI5LWIxNWQtYWEyZjA4NTdiOWVjXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
                         alt="Company of Heroes">
 
                     <div class="game-overlay">
@@ -2232,10 +2211,10 @@
                 <!-- XCOM 2 Collection -->
 
                 <a href="https://apkvision.org/games/strategy/xcom-2-collection-apk-6-83520/download/v1.5.5rc2-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://cdn1.epicgames.com/offer/7ec453d446194b8f8afe82aaa9561211/XCOM2_Collection_Set_Up_Assets_1200x1600_PPI_1200x1600-6c017afa770cf91fd3d0c2ec8742dce1"
+                    <img loading="lazy" decoding="async" src="https://cdn1.epicgames.com/offer/7ec453d446194b8f8afe82aaa9561211/XCOM2_Collection_Set_Up_Assets_1200x1600_PPI_1200x1600-6c017afa770cf91fd3d0c2ec8742dce1"
                         alt="XCOM 2 Collection">
 
                     <div class="game-overlay">
@@ -2245,11 +2224,10 @@
                 </a>
                 <!-- Northgard -->
 
-                <a href="https://apkvision.org/games/strategy/northgard-85155/download/v2.2.3-apk/" class="game-card"
-                    target="_blank">
+                <a href="https://apkvision.org/games/strategy/northgard-85155/download/v2.2.3-apk/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://upload.wikimedia.org/wikipedia/en/0/07/Northgard_cover_art.jpg" alt="Northgard">
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/0/07/Northgard_cover_art.jpg" alt="Northgard">
 
                     <div class="game-overlay">
                         <h3>Northgard</h3>
@@ -2259,10 +2237,10 @@
                 <!-- Titan Quest: Ultimate Edition -->
 
                 <a href="https://apkvision.org/games/role-playing/titan-quest-ultimate-edition-114581/download/v3.0.5364-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://cdn-bgp.bluestacks.com/BGP/us/gametiles_com.hg.titanquestultimate.jpg"
+                    <img loading="lazy" decoding="async" src="https://cdn-bgp.bluestacks.com/BGP/us/gametiles_com.hg.titanquestultimate.jpg"
                         alt="Titan Quest: Ultimate Edition">
 
                     <div class="game-overlay">
@@ -2272,11 +2250,10 @@
                 </a>
                 <!-- Pascal's Wager -->
 
-                <a href="https://apkvision.org/games/action/pascals-wager-65496/download/v1.6.8-apk/" class="game-card"
-                    target="_blank">
+                <a href="https://apkvision.org/games/action/pascals-wager-65496/download/v1.6.8-apk/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://siteres.ztgame.com/upload/annunciation/images/2020-08/197223427409146666.jpg"
+                    <img loading="lazy" decoding="async" src="https://siteres.ztgame.com/upload/annunciation/images/2020-08/197223427409146666.jpg"
                         alt="Pascal's Wager">
 
                     <div class="game-overlay">
@@ -2287,10 +2264,10 @@
                 <!-- Little Nightmares -->
 
                 <a href="https://apkvision.org/games/adventure/very-little-nightmares-58527/download/v1.2.6-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://m.media-amazon.com/images/M/MV5BYjdhNzIzZmEtOTJkNy00ZTc1LWEwOTQtNWFhZmYzNzEzMzQ1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                    <img loading="lazy" decoding="async" src="https://m.media-amazon.com/images/M/MV5BYjdhNzIzZmEtOTJkNy00ZTc1LWEwOTQtNWFhZmYzNzEzMzQ1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
                         alt="Little Nightmares">
 
                     <div class="game-overlay">
@@ -2301,10 +2278,10 @@
                 <!-- Death Road to Canada -->
 
                 <a href="https://apkvision.org/games/other/death-road-to-canada-load-13426/download/v1.8.2-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://cdn.mobygames.com/1ce5d026-abf8-11ed-ac61-02420a00012e.webp"
+                    <img loading="lazy" decoding="async" src="https://cdn.mobygames.com/1ce5d026-abf8-11ed-ac61-02420a00012e.webp"
                         alt="Death Road to Canada">
 
                     <div class="game-overlay">
@@ -2315,10 +2292,10 @@
                 <!-- This War of Mine -->
 
                 <a href="https://apkvision.org/games/puzzle/this-war-of-mine-apk-1-4774/download/v1.6.9-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://11bitstudios.com/wp-content/uploads/2021/03/Game_Cover_TWOM3.jpg"
+                    <img loading="lazy" decoding="async" src="https://11bitstudios.com/wp-content/uploads/2021/03/Game_Cover_TWOM3.jpg"
                         alt="This War of Mine">
 
                     <div class="game-overlay">
@@ -2328,11 +2305,10 @@
                 </a>
                 <!-- Dysmantle -->
 
-                <a href="https://apkvision.org/games/action/dysmantle-98110/download/v1.4.1.12-apk/" class="game-card"
-                    target="_blank">
+                <a href="https://apkvision.org/games/action/dysmantle-98110/download/v1.4.1.12-apk/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://cdn.loaded.com/media/catalog/product/c/a/capsule_616x353_6_3_.jpg"
+                    <img loading="lazy" decoding="async" src="https://cdn.loaded.com/media/catalog/product/c/a/capsule_616x353_6_3_.jpg"
                         alt="Dysmantle">
 
                     <div class="game-overlay">
@@ -2343,10 +2319,10 @@
                 <!-- Download Human: Fall Flat -->
 
                 <a href="https://apkvision.org/games/adventure/human-fall-flat-apk-2-39274/download/v2.6-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://fanatical.imgix.net/product/original/c61606ef-a84e-4756-8c4a-abdcb1fb45d0.jpeg?auto=compress,format&w=870&fit=crop&h=489"
+                    <img loading="lazy" decoding="async" src="https://fanatical.imgix.net/product/original/c61606ef-a84e-4756-8c4a-abdcb1fb45d0.jpeg?auto=compress,format&w=870&fit=crop&h=489"
                         alt="Download Human: Fall Flat">
 
                     <div class="game-overlay">
@@ -2379,9 +2355,9 @@
 
                 <!-- Grand Theft Auto 3: Android -->
                 <a href="https://apkvision.org/games/action/grand-theft-auto-3-apk-3166/download/v1.10.106-mod/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://upload.wikimedia.org/wikipedia/en/b/be/GTA3boxcover.jpg"
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/b/be/GTA3boxcover.jpg"
                         alt="Grand Theft Auto 3 Android">
 
                     <div class="game-overlay">
@@ -2392,9 +2368,9 @@
 
                 <!-- Grand Theft Auto Vice City: Android -->
                 <a href="https://apkvision.org/games/action/gta-vice-city-definitive-115249/download/v1.90.0-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://upload.wikimedia.org/wikipedia/en/c/ce/Vice-city-cover.jpg"
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/c/ce/Vice-city-cover.jpg"
                         alt="Grand Theft Auto Vice City: Android">
 
                     <div class="game-overlay">
@@ -2406,9 +2382,9 @@
 
                 <!-- GTA San Andreas: Android -->
                 <a href="https://apkvision.org/games/action/grand-theft-auto-san-andreas-apk-106-2824/download/v2.11.311-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://upload.wikimedia.org/wikipedia/en/c/c4/GTASABOX.jpg"
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/c/c4/GTASABOX.jpg"
                         alt="GTA San Andreas: Android">
 
                     <div class="game-overlay">
@@ -2419,9 +2395,9 @@
 
                 <!-- Minecraft PE Android-->
                 <a href="https://apkvision.org/games/arcade/minecraft-pe-apk-55409/download/v1.26.23.1-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
-                    <img src="https://upload.wikimedia.org/wikinews/en/7/7a/Minecraft_game_cover.jpeg?utm_source=en.wikinews.org&utm_campaign=index&utm_content=original"
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikinews/en/7/7a/Minecraft_game_cover.jpeg?utm_source=en.wikinews.org&utm_campaign=index&utm_content=original"
                         alt="Minecraft PE Android">
 
                     <div class="game-overlay">
@@ -2432,10 +2408,10 @@
                 <!-- Bully: Anniversary Edition -->
 
                 <a href="https://apkvision.org/games/action/bullyanniversaryeditionsapk-54560/download/v1.4.311-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://i.pinimg.com/564x/81/fc/03/81fc032967cb181aeff8cd00f8a2dc77.jpg"
+                    <img loading="lazy" decoding="async" src="https://i.pinimg.com/564x/81/fc/03/81fc032967cb181aeff8cd00f8a2dc77.jpg"
                         alt="Bully: Anniversary Edition">
 
                     <div class="game-overlay">
@@ -2445,11 +2421,10 @@
                 </a>
                 <!-- Goat Simulator -->
 
-                <a href="https://apkvision.org/games/other/goat-simulator-12718/download/v2.0.7-apk/" class="game-card"
-                    target="_blank">
+                <a href="https://apkvision.org/games/other/goat-simulator-12718/download/v2.0.7-apk/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://store-images.s-microsoft.com/image/apps.42655.13588891459442335.bfe88916-e92a-4884-8a9e-55f5c315e650.940fb482-0621-41f8-9e3a-41d8a5fe55cb"
+                    <img loading="lazy" decoding="async" src="https://store-images.s-microsoft.com/image/apps.42655.13588891459442335.bfe88916-e92a-4884-8a9e-55f5c315e650.940fb482-0621-41f8-9e3a-41d8a5fe55cb"
                         alt="Goat Simulator">
 
                     <div class="game-overlay">
@@ -2461,10 +2436,10 @@
                 <!-- Goat Simulator Waste of Space -->
 
                 <a href="https://apkvision.org/games/arcade/goat-simulator-waste-of-space-11641/download/v2.0.8-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://store-images.s-microsoft.com/image/apps.19422.14398053426932654.1cf4eb73-8db9-4074-96c8-2cc2de249b83.25d79a07-a73c-46b4-aa97-ddc211749eda"
+                    <img loading="lazy" decoding="async" src="https://store-images.s-microsoft.com/image/apps.19422.14398053426932654.1cf4eb73-8db9-4074-96c8-2cc2de249b83.25d79a07-a73c-46b4-aa97-ddc211749eda"
                         alt="Goat Simulator Waste of Space">
 
                     <div class="game-overlay">
@@ -2476,10 +2451,10 @@
                 <!-- Goat Simulator 3 -->
 
                 <a href="https://apkvision.org/games/simulation/goat-simulator-3-114723/download/v1.1.6.3-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://store-images.s-microsoft.com/image/apps.47149.14148334348309617.d7ab70e3-9d1d-4489-b8b9-a2b9be7054bb.b1519ab1-017b-4c25-a2d8-2cb283a46821"
+                    <img loading="lazy" decoding="async" src="https://store-images.s-microsoft.com/image/apps.47149.14148334348309617.d7ab70e3-9d1d-4489-b8b9-a2b9be7054bb.b1519ab1-017b-4c25-a2d8-2cb283a46821"
                         alt="Goat Simulator 3">
 
                     <div class="game-overlay">
@@ -2491,10 +2466,10 @@
                 <!-- Portal Knights -->
 
                 <a href="https://apkvision.org/games/role-playing/portal-knights-15962/download/v1.5.4-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://store-images.s-microsoft.com/image/apps.43475.63521487995145984.cfc9c54a-d69d-4413-8d67-4092f05f9eec.d0270b13-b8b6-4238-b24e-618618943071"
+                    <img loading="lazy" decoding="async" src="https://store-images.s-microsoft.com/image/apps.43475.63521487995145984.cfc9c54a-d69d-4413-8d67-4092f05f9eec.d0270b13-b8b6-4238-b24e-618618943071"
                         alt="Portal Knights">
 
                     <div class="game-overlay">
@@ -2506,10 +2481,10 @@
                 <!-- Radiation Island -->
 
                 <a href="https://apkvision.org/games/action/radiation-island-4872/download/v1.2.10-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1j7q.jpg"
+                    <img loading="lazy" decoding="async" src="https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1j7q.jpg"
                         alt="Radiation Island">
 
                     <div class="game-overlay">
@@ -2520,10 +2495,10 @@
                 <!-- Oddworld: Stranger's Wrath -->
 
                 <a href="https://apkvision.org/games/action/oddworld-stranger039s-wrath-8339/download/v1.0.16-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://store-images.s-microsoft.com/image/apps.52780.13531889202921014.46b5e889-13ee-4098-bd8f-85c74c907bc6.25a487d8-4d91-4508-ba5f-aeeb6cada52c"
+                    <img loading="lazy" decoding="async" src="https://store-images.s-microsoft.com/image/apps.52780.13531889202921014.46b5e889-13ee-4098-bd8f-85c74c907bc6.25a487d8-4d91-4508-ba5f-aeeb6cada52c"
                         alt="Oddworld: Stranger's Wrath">
 
                     <div class="game-overlay">
@@ -2533,11 +2508,10 @@
                 </a>
                 <!-- The Amazing Frog? -->
 
-                <a href="https://apkvision.org/games/action/amazing-frog-103532/download/v6.65-apk/" class="game-card"
-                    target="_blank">
+                <a href="https://apkvision.org/games/action/amazing-frog-103532/download/v6.65-apk/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coauom.jpg"
+                    <img loading="lazy" decoding="async" src="https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coauom.jpg"
                         alt="The Amazing Frog?">
 
                     <div class="game-overlay">
@@ -2548,10 +2522,10 @@
                 <!-- MadOut2 Big City Online -->
 
                 <a href="https://play.google.com/store/search?q=MadOut2+BigCityOnline&c=apps&androidId=108988307329834717502&hl=en_IN"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://media.assettype.com/analyticsinsight/2025-06-04/ib37um9f/MadOut2-BigCityOnline.jpg"
+                    <img loading="lazy" decoding="async" src="https://media.assettype.com/analyticsinsight/2025-06-04/ib37um9f/MadOut2-BigCityOnline.jpg"
                         alt="MadOut2 Big City Online">
 
                     <div class="game-overlay">
@@ -2589,10 +2563,10 @@
                 <!-- Maxpayne -->
 
                 <a href="https://apkvision.org/games/arcade/max-payne-mobile-apk-1-52962/download/v2.1.131-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://m.media-amazon.com/images/M/MV5BMzIzYmRkOGEtNjA5MS00ZDJmLWJlYzgtOGEwNzAzMDU3MTNlXkEyXkFqcGc@._V1_.jpg"
+                    <img loading="lazy" decoding="async" src="https://m.media-amazon.com/images/M/MV5BMzIzYmRkOGEtNjA5MS00ZDJmLWJlYzgtOGEwNzAzMDU3MTNlXkEyXkFqcGc@._V1_.jpg"
                         alt="Maxpayne">
 
                     <div class="game-overlay">
@@ -2604,10 +2578,10 @@
 
                 <!-- Hitman: Absolution -->
 
-                <a href="https://getmodsapk.com/hitman-absolution-apk/" class="game-card" target="_blank">
+                <a href="https://getmodsapk.com/hitman-absolution-apk/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://upload.wikimedia.org/wikipedia/en/b/bc/HitmanAbsolutionPackArt.jpg"
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/b/bc/HitmanAbsolutionPackArt.jpg"
                         alt="Hitman: Absolution">
 
                     <div class="game-overlay">
@@ -2620,10 +2594,10 @@
                 <!-- Red Dead Redemption -->
 
                 <a href="https://apkvision.org/games/action/red-dead-redemption-28496/download/v1.58.63226194-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/a/a7/Red_Dead_Redemption.jpg/250px-Red_Dead_Redemption.jpg"
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/thumb/a/a7/Red_Dead_Redemption.jpg/250px-Red_Dead_Redemption.jpg"
                         alt="Red Dead Redemption">
 
                     <div class="game-overlay">
@@ -2636,10 +2610,10 @@
                 <!-- The Legend of Zelda: Twilight Princess -->
 
                 <a href="https://apkvision.org/games/action/the-legend-of-zelda-twilight-princess-dusklight-133276/download/v1.4.1-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://upload.wikimedia.org/wikipedia/en/0/0e/The_Legend_of_Zelda_Twilight_Princess_Game_Cover.jpg"
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/0/0e/The_Legend_of_Zelda_Twilight_Princess_Game_Cover.jpg"
                         alt="The Legend of Zelda: Twilight Princess">
 
                        
@@ -2654,10 +2628,10 @@
                 <!-- Hero's Adventure -->
 
                 <a href="https://apkvision.org/games/adventure/heros-adventure-128019/download/v1.2.126-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9a9h.jpg"
+                    <img loading="lazy" decoding="async" src="https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9a9h.jpg"
                         alt="Hero's Adventure">
 
                     <div class="game-overlay">
@@ -2670,10 +2644,10 @@
                 <!-- Dead Cells -->
 
                 <a href="https://apkvision.org/games/action/dead-cells-apk-1-64455/download/v3.5.9-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://store-images.s-microsoft.com/image/apps.33704.68724117649475771.eac68952-84aa-42f0-875b-09de4c2ee208.c6483868-0337-4d5f-bc1f-36132804e3d7"
+                    <img loading="lazy" decoding="async" src="https://store-images.s-microsoft.com/image/apps.33704.68724117649475771.eac68952-84aa-42f0-875b-09de4c2ee208.c6483868-0337-4d5f-bc1f-36132804e3d7"
                         alt="Dead Cells">
 
                     <div class="game-overlay">
@@ -2685,10 +2659,10 @@
                 <!-- Children of Morta -->
 
                 <a href="https://apkvision.org/games/role-playing/children-of-morta-122210/download/v1.1.4-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://store-images.s-microsoft.com/image/apps.9495.14257380846911975.0e971061-dc9b-4112-af6c-ce26fab30187.ab242de7-70f8-4639-a4be-dc4cbf44cf88"
+                    <img loading="lazy" decoding="async" src="https://store-images.s-microsoft.com/image/apps.9495.14257380846911975.0e971061-dc9b-4112-af6c-ce26fab30187.ab242de7-70f8-4639-a4be-dc4cbf44cf88"
                         alt="Children of Morta">
 
                     <div class="game-overlay">
@@ -2699,11 +2673,10 @@
 
                 <!-- Afterimage -->
 
-                <a href="https://apkvision.org/games/adventure/afterimage-118104/download/v1.0.4-apk/" class="game-card"
-                    target="_blank">
+                <a href="https://apkvision.org/games/adventure/afterimage-118104/download/v1.0.4-apk/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://cdn.mobygames.com/covers/17050264-afterimage-xbox-one-front-cover.png"
+                    <img loading="lazy" decoding="async" src="https://cdn.mobygames.com/covers/17050264-afterimage-xbox-one-front-cover.png"
                         alt="Afterimage">
 
                     <div class="game-overlay">
@@ -2715,10 +2688,10 @@
                 <!-- Legend of Keepers -->
 
                 <a href="https://apkvision.org/games/strategy/legend-of-keepers-109713/download/v1.1.7-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRYLEFY3xrA4IDqfwaV8ltr60jV9Vf_Si7HoBco10Rkfpqq7pTbP74SX-L&s=10"
+                    <img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRYLEFY3xrA4IDqfwaV8ltr60jV9Vf_Si7HoBco10Rkfpqq7pTbP74SX-L&s=10"
                         alt="Legend of Keepers">
 
                     <div class="game-overlay">
@@ -2730,10 +2703,10 @@
                 <!-- Skul: The Hero Slayer -->
 
                 <a href="https://apkvision.org/games/action/skul-the-hero-slayer-119545/download/v1.0.10-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://upload.wikimedia.org/wikipedia/en/c/cd/SkulTheHeroSlayer_cover.png"
+                    <img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/en/c/cd/SkulTheHeroSlayer_cover.png"
                         alt="Skul: The Hero Slayer">
 
                     <div class="game-overlay">
@@ -2744,11 +2717,10 @@
 
                 <!-- Dandara Trials of Fear Edition -->
 
-                <a href="https://apkvision.org/games/action/dandara-2207/download/v1.5.24-apk/" class="game-card"
-                    target="_blank">
+                <a href="https://apkvision.org/games/action/dandara-2207/download/v1.5.24-apk/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://store-images.s-microsoft.com/image/apps.47223.68696967995274095.2ec90168-5c17-4a4b-b0a2-8711a5cf12bc.ca5d3d67-10b6-4b4f-93e0-b48154c9dbeb"
+                    <img loading="lazy" decoding="async" src="https://store-images.s-microsoft.com/image/apps.47223.68696967995274095.2ec90168-5c17-4a4b-b0a2-8711a5cf12bc.ca5d3d67-10b6-4b4f-93e0-b48154c9dbeb"
                         alt="Dandara Trials of Fear Edition">
 
                     <div class="game-overlay">
@@ -2759,11 +2731,10 @@
 
                 <!-- Teslagrad -->
 
-                <a href="https://apkvision.org/games/adventure/teslagrad-apk-34362/download/v2.2-apk/" class="game-card"
-                    target="_blank">
+                <a href="https://apkvision.org/games/adventure/teslagrad-apk-34362/download/v2.2-apk/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://m.media-amazon.com/images/M/MV5BNzZhZDc0NWMtMTViNS00YTNiLTlmMGYtMGMzZjQ5MzZiYzc1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                    <img loading="lazy" decoding="async" src="https://m.media-amazon.com/images/M/MV5BNzZhZDc0NWMtMTViNS00YTNiLTlmMGYtMGMzZjQ5MzZiYzc1XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
                         alt="Teslagrad">
 
                     <div class="game-overlay">
@@ -2775,10 +2746,10 @@
                 <!-- Hyper Light Drifter -->
 
                 <a href="https://apkvision.org/games/action/hyper-light-drifter-120864/download/v1.1.99-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://images.gog-statics.com/070a0da8ce5bb2ebe64880357c27208bb5b2d3c68a4d13a95f37afbbe7122360.jpg"
+                    <img loading="lazy" decoding="async" src="https://images.gog-statics.com/070a0da8ce5bb2ebe64880357c27208bb5b2d3c68a4d13a95f37afbbe7122360.jpg"
                         alt="Hyper Light Drifter">
 
                     <div class="game-overlay">
@@ -2790,10 +2761,10 @@
                 <!-- Brothers: A Tale of Two Sons -->
 
                 <a href="https://apkvision.org/games/action/brothers-a-tale-of-two-sons-8642/download/v1.0.0-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://m.media-amazon.com/images/I/61bnkaAcHBL._AC_UF894,1000_QL80_.jpg"
+                    <img loading="lazy" decoding="async" src="https://m.media-amazon.com/images/I/61bnkaAcHBL._AC_UF894,1000_QL80_.jpg"
                         alt="Brothers: A Tale of Two Sons">
 
                     <div class="game-overlay">
@@ -2805,11 +2776,10 @@
 
                 <!-- Shadow Fight 4: Arena -->
 
-                <a href="https://apkvision.org/games/role-playing/shadow-fight-arena-67975/" class="game-card"
-                    target="_blank">
+                <a href="https://apkvision.org/games/role-playing/shadow-fight-arena-67975/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_OIC3SLFX1OkZJ_QeM25kXtF9KiFS9RQRxHhtLzRtYBt7u_jbzH0041Et&s=10"
+                    <img loading="lazy" decoding="async" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_OIC3SLFX1OkZJ_QeM25kXtF9KiFS9RQRxHhtLzRtYBt7u_jbzH0041Et&s=10"
                         alt="Shadow Fight 4: Arena">
 
                     <div class="game-overlay">
@@ -2822,10 +2792,10 @@
                 <!-- Dan the Man -->
 
                 <a href="https://apkvision.org/games/action/dan-the-man-action-platformer-12004/download/v1.12.72-apk/"
-                    class="game-card" target="_blank">
+                    class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5v9e.jpg" alt="Dan the Man">
+                    <img loading="lazy" decoding="async" src="https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5v9e.jpg" alt="Dan the Man">
 
                     <div class="game-overlay">
                         <h3>Dan the Man</h3>
@@ -2860,10 +2830,10 @@
 
                 <!-- Rush Rally 3 -->
 
-                <a href="https://apkvision.org/games/racing/rush-rally-3-41026/download/v1.184-apk/" class="game-card" target="_blank">
+                <a href="https://apkvision.org/games/racing/rush-rally-3-41026/download/v1.184-apk/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://cdn2.steamgriddb.com/thumb/fae824e46927ad900132421955ee26be.jpg" alt="Rush Rally 3">
+                    <img loading="lazy" decoding="async" src="https://cdn2.steamgriddb.com/thumb/fae824e46927ad900132421955ee26be.jpg" alt="Rush Rally 3">
 
                     <div class="game-overlay">
                         <h3>Rush Rally 3</h3>
@@ -2872,10 +2842,10 @@
                 </a>
                 <!-- need speed most wated Android -->
 
-                <a href="https://youtu.be/VJr9CPeWx7w?si=WVeWN8IRER0EshOb" class="game-card" target="_blank">
+                <a href="https://youtu.be/VJr9CPeWx7w?si=WVeWN8IRER0EshOb" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://i.pinimg.com/736x/97/62/54/9762546e4aa9f84e07477cab22ac4411.jpg" alt="need speed most wated Android">
+                    <img loading="lazy" decoding="async" src="https://i.pinimg.com/736x/97/62/54/9762546e4aa9f84e07477cab22ac4411.jpg" alt="need speed most wated Android">
 
                     <div class="game-overlay">
                         <h3>need speed most wated Android</h3>
@@ -2888,10 +2858,10 @@
 
                 <!-- Need for Speed Mobile -->
 
-                <a href="https://apkvision.org/games/racing/need-for-speed-mobile-apk-108538/" class="game-card" target="_blank">
+                <a href="https://apkvision.org/games/racing/need-for-speed-mobile-apk-108538/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://apkbomb.com/wp-content/uploads/2024/12/e6a5b5e9809fe5bfabe6849fefbc9ae99b86e7b590.png" alt="Need for Speed Mobile">
+                    <img loading="lazy" decoding="async" src="https://apkbomb.com/wp-content/uploads/2024/12/e6a5b5e9809fe5bfabe6849fefbc9ae99b86e7b590.png" alt="Need for Speed Mobile">
 
                     <div class="game-overlay">
                         <h3>Need for Speed Mobile</h3>
@@ -2900,10 +2870,10 @@
                 </a>
                 <!-- Need for Speed No Limits -->
 
-                <a href="GAME_PAGE_LINK_HERE" class="game-card" target="_blank">
+                <a href="https://play.google.com/store/apps/details?id=com.ea.game.nfs14_row" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://i.pinimg.com/736x/fd/a9/c8/fda9c8c17281343f087d54c281d75ebc.jpg" alt="Need for Speed No Limits">
+                    <img loading="lazy" decoding="async" src="https://i.pinimg.com/736x/fd/a9/c8/fda9c8c17281343f087d54c281d75ebc.jpg" alt="Need for Speed No Limits">
 
                     <div class="game-overlay">
                         <h3>Need for Speed No Limits</h3>
@@ -2914,10 +2884,10 @@
 
                 <!-- Need for Speed most 2012 -->
 
-                <a href="https://apkvision.org/games/racing/need-for-speed-most-wanted-2822/" class="game-card" target="_blank">
+                <a href="https://apkvision.org/games/racing/need-for-speed-most-wanted-2822/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://i.pinimg.com/736x/13/36/52/13365258b7fe5881a3f1a7cca461607a.jpg" alt="Need for Speed most 2012">
+                    <img loading="lazy" decoding="async" src="https://i.pinimg.com/736x/13/36/52/13365258b7fe5881a3f1a7cca461607a.jpg" alt="Need for Speed most 2012">
 
                     <div class="game-overlay">
                         <h3>Need for Speed most 2012</h3>
@@ -2926,101 +2896,16 @@
                 </a>
                 <!-- CarX Street -->
 
-                <a href="https://carx-street.latestmodapks.com/download/" class="game-card" target="_blank">
+                <a href="https://carx-street.latestmodapks.com/download/" class="game-card" target="_blank" rel="noopener noreferrer">
 
                     <!-- Cover Image -->
-                    <img src="https://image.api.playstation.com/vulcan/ap/rnd/202504/1114/54e3a890e4536ba4320fd90121ebaf783dc6cefecca1f772.png" alt="CarX Street">
+                    <img loading="lazy" decoding="async" src="https://image.api.playstation.com/vulcan/ap/rnd/202504/1114/54e3a890e4536ba4320fd90121ebaf783dc6cefecca1f772.png" alt="CarX Street">
 
                     <div class="game-overlay">
                         <h3>CarX Street</h3>
                     </div>
 
                 </a>
-
-
-                
-
-                <!-- Game Card -->
-
-                <a href="GAME_PAGE_LINK_HERE" class="game-card" target="_blank">
-
-                    <!-- Cover Image -->
-                    <img src="COVER_IMAGE_LINK_HERE" alt="GAME_NAME_HERE">
-
-                    <div class="game-overlay">
-                        <h3>GAME_NAME_HERE</h3>
-                    </div>
-
-                </a>
-                <!-- Game Card -->
-
-                <a href="GAME_PAGE_LINK_HERE" class="game-card" target="_blank">
-
-                    <!-- Cover Image -->
-                    <img src="COVER_IMAGE_LINK_HERE" alt="GAME_NAME_HERE">
-
-                    <div class="game-overlay">
-                        <h3>GAME_NAME_HERE</h3>
-                    </div>
-
-                </a>
-
-
-                
-
-                <!-- Game Card -->
-
-                <a href="GAME_PAGE_LINK_HERE" class="game-card" target="_blank">
-
-                    <!-- Cover Image -->
-                    <img src="COVER_IMAGE_LINK_HERE" alt="GAME_NAME_HERE">
-
-                    <div class="game-overlay">
-                        <h3>GAME_NAME_HERE</h3>
-                    </div>
-
-                </a>
-                <!-- Game Card -->
-
-                <a href="GAME_PAGE_LINK_HERE" class="game-card" target="_blank">
-
-                    <!-- Cover Image -->
-                    <img src="COVER_IMAGE_LINK_HERE" alt="GAME_NAME_HERE">
-
-                    <div class="game-overlay">
-                        <h3>GAME_NAME_HERE</h3>
-                    </div>
-
-                </a>
-
-
-                
-
-                <!-- Game Card -->
-
-                <a href="GAME_PAGE_LINK_HERE" class="game-card" target="_blank">
-
-                    <!-- Cover Image -->
-                    <img src="COVER_IMAGE_LINK_HERE" alt="GAME_NAME_HERE">
-
-                    <div class="game-overlay">
-                        <h3>GAME_NAME_HERE</h3>
-                    </div>
-
-                </a>
-                <!-- Game Card -->
-
-                <a href="GAME_PAGE_LINK_HERE" class="game-card" target="_blank">
-
-                    <!-- Cover Image -->
-                    <img src="COVER_IMAGE_LINK_HERE" alt="GAME_NAME_HERE">
-
-                    <div class="game-overlay">
-                        <h3>GAME_NAME_HERE</h3>
-                    </div>
-
-                </a>
-
 
             </div>
 
@@ -3042,33 +2927,9 @@
                 Test your aim in thrilling shooting games featuring intense battles, powerful weapons, tactical
                 gameplay, and multiplayer action.
             </p>
-            <div class="games-grid">
-
-                <!-- Game Card -->
-
-                <a href="GAME_PAGE_LINK_HERE" class="game-card" target="_blank">
-
-                    <!-- Cover Image -->
-                    <img src="COVER_IMAGE_LINK_HERE" alt="GAME_NAME_HERE">
-
-                    <div class="game-overlay">
-                        <h3>GAME_NAME_HERE</h3>
-                    </div>
-
-                </a>
-                <!-- Game Card -->
-
-                <a href="GAME_PAGE_LINK_HERE" class="game-card" target="_blank">
-
-                    <!-- Cover Image -->
-                    <img src="COVER_IMAGE_LINK_HERE" alt="GAME_NAME_HERE">
-
-                    <div class="game-overlay">
-                        <h3>GAME_NAME_HERE</h3>
-                    </div>
-
-                </a>
-
+            <div class="coming-soon-banner">
+                <p>Android Shooting Games catalog is currently being curated and verified.</p>
+                <a href="request-report/request-report.html" class="coming-soon-btn">Request a Shooting Game</a>
             </div>
 
         </div>
@@ -3089,34 +2950,9 @@
                 Enjoy the best Android games anytime, anywhere with no internet required, perfect for travel, low data
                 usage, and uninterrupted fun.
             </p>
-            <div class="games-grid">
-
-
-
-                <!-- Game Card -->
-
-                <a href="GAME_PAGE_LINK_HERE" class="game-card" target="_blank">
-
-                    <!-- Cover Image -->
-                    <img src="COVER_IMAGE_LINK_HERE" alt="GAME NAME HERE">
-
-                    <div class="game-overlay">
-                        <h3>GAME NAME HERE</h3>
-                    </div>
-
-                </a>
-                <!-- Game Card -->
-
-                <a href="GAME_PAGE_LINK_HERE" class="game-card" target="_blank">
-
-                    <!-- Cover Image -->
-                    <img src="COVER_IMAGE_LINK_HERE" alt="GAME_NAME_HERE">
-
-                    <div class="game-overlay">
-                        <h3>GAME_NAME_HERE</h3>
-                    </div>
-
-                </a>
+            <div class="coming-soon-banner">
+                <p>Android Offline Games catalog is being updated with verified picks.</p>
+                <a href="request-report/request-report.html" class="coming-soon-btn">Request an Offline Game</a>
             </div>
 
         </div>
@@ -3126,49 +2962,85 @@
     <!-- ========================================= -->
     <!-- Mods SECTION -->
     <!-- ========================================= -->
-    <section id="Mods" class="stark-section android-section">
+    <section id="Mods" class="stark-section">
         <div class="category-box-textb">
-            <h2>Mods</h2>
+            <h2>Mods &amp; Fixes</h2>
+        </div>
 
+        <div class="cards">
 
-
-            <div class="cards">
-
-                <div class="card">
-                    <h3>Installation Guides</h3>
-                    <p>Step-by-Step Mod Installation Tutorials</p>
-                </div>
-
-                <div class="card">
-                    <h3>Fixes & Solutions</h3>
-                    <p>Game Crashes, Bugs & Errors Fixes</p>
-                </div>
-
-                <div class="card">
-                    <h3>Gaming Tips</h3>
-                    <p>Improve Gameplay & Performance</p>
-                </div>
-
+            <div class="card">
+                <h3><i class="fa-solid fa-wrench"></i> Mod Installation Guides</h3>
+                <p>Learn how to safely back up game saves, install graphics packs, shaders, and community mods without corrupting core game files.</p>
+                <a href="#Tutorials">Read Setup Guide</a>
             </div>
+
+            <div class="card">
+                <h3><i class="fa-solid fa-bug"></i> DLL &amp; Crash Solutions</h3>
+                <p>Fix common missing DLL errors (VCRUNTIME140, MSVCP140, ISDone.dll), DirectX issues, and launch crashes on Windows 10 &amp; 11.</p>
+                <a href="#Tutorials">View Error Fixes</a>
+            </div>
+
+            <div class="card">
+                <h3><i class="fa-solid fa-gauge-high"></i> FPS &amp; Performance Tweaks</h3>
+                <p>Optimize GPU settings, disable background bottlenecks, and configure in-game graphics for smooth gameplay on low and mid-end PCs.</p>
+                <a href="https://www.youtube.com/@Mrstark0719" target="_blank" rel="noopener noreferrer">Watch Video Guides</a>
+            </div>
+
+        </div>
 
     </section>
 
     <!-- ========================================= -->
-    <!-- SOCIAL MEDIA SECTION -->
+    <!-- TUTORIALS & GUIDES SECTION -->
     <!-- ========================================= -->
     <section id="Tutorials" class="social">
         <div class="category-box-textb">
-            <h2>Tutorials</h2>
+            <h2>Tutorials &amp; Help Guides</h2>
+        </div>
 
+        <div class="guides-grid">
+            <article class="guide-card">
+                <h3>1. Essential PC Runtimes Before Launching Games</h3>
+                <p>Most launch errors on Windows happen because required system libraries are missing. Before troubleshooting any game, make sure your PC has:</p>
+                <ul>
+                    <li>Microsoft Visual C++ Redistributables (2015–2022 x86 &amp; x64)</li>
+                    <li>DirectX End-User Runtime (June 2010 &amp; latest Windows updates)</li>
+                    <li>Updated GPU drivers (NVIDIA GeForce, AMD Adrenalin, or Intel Arc)</li>
+                </ul>
+            </article>
+
+            <article class="guide-card">
+                <h3>2. Fixing Antivirus False Positives &amp; Extraction Errors</h3>
+                <p>Compressed archives can fail to extract if storage is low or files are quarantined:</p>
+                <ul>
+                    <li>Use 7-Zip or WinRAR (latest version) to avoid checksum/archive corruption errors.</li>
+                    <li>Keep at least 2x the compressed file size free on your destination drive.</li>
+                    <li>Avoid installing PC games inside protected <code>C:\Program Files</code> folders—use a dedicated folder like <code>D:\Games</code>.</li>
+                </ul>
+            </article>
+
+            <article class="guide-card">
+                <h3>3. Android APK / OBB Setup Checklist</h3>
+                <p>For large Android titles that include separate data folders, follow the standard directory structure:</p>
+                <ul>
+                    <li>Install the base package first, but do not launch the game yet if OBB data is required.</li>
+                    <li>Move the package folder (e.g., <code>com.example.game</code>) into <code>Android/obb/</code> using a file manager.</li>
+                    <li>Grant storage permissions if requested and verify your device meets minimum RAM &amp; Android OS requirements.</li>
+                </ul>
+            </article>
+
+            <article class="guide-card">
+                <h3>4. Broken Link or Missing Game?</h3>
+                <p>If any link is outdated, showing an error, or you want a specific PC/Android title added to the directory, submit a request through our Support Hub or ask JARVIS AI in the bottom-right corner.</p>
+                <div class="guide-actions">
+                    <a href="request-report/request-report.html" class="guide-btn">Open Request &amp; Report Hub</a>
+                    <a href="https://www.youtube.com/@Mrstark0719" class="guide-btn secondary" target="_blank" rel="noopener noreferrer">YouTube Channel</a>
+                </div>
+            </article>
+        </div>
 
     </section>
-
-    <!-- ========================================= -->
-    <!-- HIDDEN CMS CONTENT -->
-    <!-- ========================================= -->
-    <div style="display:none">{title}</div>
-    <div style="display:none">{menu}</div>
-    <div style="display:none">{content}</div>
 
     <!-- ========================================= -->
     <!-- SPACER -->
@@ -3179,28 +3051,57 @@
     <!-- Floating Buttons -->
 
 
-    <a href="request-report/request-report.html" class="floating-btn help-btn" data-tooltip="Stark Help">
+    <a href="request-report/request-report.html" class="floating-btn help-btn" data-tooltip="Stark Help" aria-label="Open Request and Report Hub">
 
         <i class="fa-solid fa-headset"></i>
 
     </a>
 
-    <button class="floating-btn top-btn" id="goTop" data-tooltip="Go To Top">
+    <button type="button" class="floating-btn top-btn" id="goTop" data-tooltip="Go To Top" aria-label="Scroll to top">
 
         <i class="fa-solid fa-angles-up"></i>
 
     </button>
 
     <!-- ========================================= -->
-    <!-- JAVASCRIPT -->
+    <!-- FOOTER -->
     <!-- ========================================= -->
-    <div id="footer"></div>
+    <div id="footer">
+        <footer class="footer">
+            <div class="footer-container">
+                <p>Follow Mr Stark Gaming on Social Media</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/mrstark0719/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/@mrstark0719" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://www.facebook.com/mrstark0719" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://discord.gg/nP3U9Kzp" target="_blank" rel="noopener noreferrer" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+                </div>
+                <div class="footer-links">
+                    <a href="legel/about.html">About</a>
+                    <a href="legel/privacy-policy.html">Privacy Policy</a>
+                    <a href="legel/terms-conditions.html">Terms &amp; Conditions</a>
+                    <a href="legel/disclaimer.html">Disclaimer</a>
+                    <a href="legel/dmca-policy.html">DMCA Policy</a>
+                    <a href="request-report/request-report.html">Request / Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 MR STARK GAMING. All Rights Reserved.
+            </div>
+        </footer>
+    </div>
 
     <script>
         fetch("footer.html")
-            .then(response => response.text())
+            .then(response => {
+                if (!response.ok) throw new Error("Footer fetch failed");
+                return response.text();
+            })
             .then(data => {
                 document.getElementById("footer").innerHTML = data;
+            })
+            .catch(() => {
+                // Keep inline fallback footer when opened locally via file://
             });
     </script>
 
@@ -3244,7 +3145,7 @@
                 <p>Mr Stark Gaming Support</p>
             </div>
 
-            <button id="jarvis-close">
+            <button type="button" id="jarvis-close" aria-label="Close JARVIS chat">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
@@ -3261,9 +3162,9 @@
                 <br>• Game Errors
                 <br>• Linkvertise Problems
                 <br>• Installation Issues
-                <br>• Mods & Fixes
+                <br>• Mods &amp; Fixes
                 <br>• Performance Tweaks
-                <br>• Android & PC Games
+                <br>• Android &amp; PC Games
 
                 <br><br>
 
@@ -3275,9 +3176,9 @@
 
         <div class="jarvis-input-box">
 
-            <input type="text" id="jarvis-input" placeholder="Ask JARVIS...">
+            <input type="text" id="jarvis-input" placeholder="Ask JARVIS..." aria-label="Ask JARVIS">
 
-            <button id="jarvis-send">
+            <button type="button" id="jarvis-send" aria-label="Send message">
                 <i class="fa-solid fa-paper-plane"></i>
             </button>
 
@@ -3288,20 +3189,13 @@
 
     <!-- FLOATING JARVIS BUTTON -->
 
-    <button id="jarvisBtn" class="floating-btn" data-tooltip="Ask JARVIS">
+    <button type="button" id="jarvisBtn" class="floating-btn" data-tooltip="Ask JARVIS" aria-label="Open JARVIS AI assistant">
 
 
         <i class="fa-solid fa-robot"></i>
 
 
     </button>
-
-
-
-    </div>
-
-
-
 
 </body>
 

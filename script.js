@@ -1,194 +1,189 @@
 // =========================
-// SEARCH FUNCTION
+// SMART SEARCH FUNCTION
 // =========================
 const searchKeywords = {
-
   // GTA
-  "gta v": ["gta5", "gtav", "grand theft auto 5", "grand theft auto v", "michael", "franklin", "trevor"],
-  "grand theft auto iv": ["gta4", "gta iv", "nico", "nico bellic"],
-  "grand theft auto san andreas": ["gta sa", "san andreas", "cj", "carl johnson"],
-  "grand theft auto vice city": ["gta vc", "vice city", "tommy", "tommy vercetti"],
-  "grand theft auto iii": ["gta 3", "gta iii", "claude"],
+  "gta 5": ["gta5", "gtav", "gta v", "grand theft auto 5", "grand theft auto v", "michael", "franklin", "trevor"],
+  "grand theft auto vi": ["gta", "gta6", "gta 6", "gtavi", "gta vi", "grand theft auto 6", "rockstar"],
+  "grand theft auto iv": ["gta4", "gta 4", "gta iv", "nico", "nico bellic"],
+  "grand theft auto san andreas": ["gta sa", "gtasa", "san andreas", "cj", "carl johnson"],
+  "grand theft auto vice city": ["gta vc", "gtavc", "vice city", "tommy", "tommy vercetti"],
+  "grand theft auto iii": ["gta 3", "gta3", "gta iii", "claude"],
+  "grand theft auto 3": ["gta 3", "gta3", "gta iii", "claude"],
 
   // NFS
-  "need for speed most wanted": ["nfs mw", "nfs", "most wanted", "most wanted 2005", "mw05", "razor"],
-  "need for speed carbon": ["nfs carbon", "carbon", "darius"],
-  "need for speed underground": ["nfs underground", "underground"],
-  "need for speed underground 2": ["nfs underground 2", "u2", "underground 2"],
+  "need for speed most wanted": ["nfs mw", "nfsmw", "nfs", "most wanted", "mw05", "mw 2005", "mw 2012", "razor"],
+  "need for speed carbon": ["nfs carbon", "nfsc", "carbon", "darius"],
+  "need for speed underground": ["nfs underground", "nfsu", "underground"],
+  "need for speed underground 2": ["nfs underground 2", "nfsu2", "u2", "underground 2"],
   "need for speed the run": ["nfs run", "the run"],
-  "need for speed rivals": ["nfs rivals"],
-  "need for speed payback": ["nfs payback"],
-  "need for speed heat": ["nfs heat"],
-  "need for speed unbound": ["nfs unbound"],
+  "need for speed rivals": ["nfs rivals", "rivals"],
+  "need for speed payback": ["nfs payback", "payback"],
+  "need for speed heat": ["nfs heat", "heat"],
+  "need for speed unbound": ["nfs unbound", "unbound"],
+  "need for speed hot pursuit": ["nfs hp", "hot pursuit"],
 
   // COD
-  "call of duty black ops ii": ["bo2", "black ops 2", "cod bo2"],
-  "call of duty black ops iii": ["bo3", "black ops 3"],
-  "call of duty ghosts": ["cod ghosts", "ghosts"],
-  "call of duty modern warfare 3": ["mw3", "modern warfare 3"],
-  "call of duty modern warfare ii": ["mw2", "modern warfare 2"],
-  "call of duty world at war": ["waw", "world at war"],
+  "call of duty black ops ii": ["cod", "bo2", "black ops 2", "cod bo2"],
+  "call of duty black ops iii": ["cod", "bo3", "black ops 3", "cod bo3"],
+  "call of duty ghosts": ["cod", "cod ghosts", "ghosts"],
+  "call of duty modern warfare 3": ["cod", "mw3", "modern warfare 3"],
+  "call of duty modern warfare ii": ["cod", "mw2", "modern warfare 2"],
+  "call of duty modern warfare remastered": ["cod", "mw", "mw1", "cod 4", "modern warfare"],
+  "call of duty world at war": ["cod", "waw", "world at war"],
 
-  // CS
-  "counter strike source": ["css", "counter strike source"],
-  "counter strike 1.6": ["cs", "cs16", "counter strike", "cs 1.6"],
+  // CS & Shooters
+  "counter strike source": ["cs", "css", "counter strike"],
+  "battlefield 4": ["bf4", "bf 4"],
+  "battlefield v": ["bf5", "bf 5", "battlefield 5"],
+  "battlefield bad company 2": ["bfbc2", "bc2", "bad company 2"],
 
-  // Battlefield
-  "battlefield 4": ["bf4", "battlefield 4"],
-  "battlefield v": ["bf5", "battlefield 5"],
-  "battlefield bad company 2": ["bad company 2", "bc2"],
-
-  // Open World
-  "red dead redemption 2": ["rdr2", "red dead 2", "arthur", "arthur morgan"],
-  "cyberpunk 2077": ["cyberpunk", "cp2077", "v"],
-  "watch dogs": ["wd1", "watchdogs"],
-  "watch dogs 2": ["wd2"],
-  "watch dogs legion": ["wd legion"],
+  // Open World & Action
+  "red dead redemption 2": ["rdr2", "rdr 2", "red dead 2", "arthur", "arthur morgan"],
+  "red dead redemption": ["rdr", "rdr1", "rdr 1"],
+  "cyberpunk 2077": ["cyberpunk", "cp2077", "cp 2077"],
+  "watch dogs": ["wd1", "wd", "watchdogs"],
+  "watch dogs 2": ["wd2", "watchdogs 2"],
+  "watch dogs legion": ["wd legion", "watchdogs legion"],
   "sleeping dogs": ["wei shen"],
-  "just cause 3": ["jc3"],
-  "just cause 4": ["jc4"],
-  "mafia ii": ["mafia 2", "vito"],
-  "mafia iii": ["mafia 3", "lincoln clay"],
-
-  // Action Adventure
+  "just cause 3": ["jc3", "jc 3"],
+  "just cause 4": ["jc4", "jc 4"],
+  "mafia ii": ["mafia 2", "mafia2", "vito"],
+  "mafia iii": ["mafia 3", "mafia3", "lincoln clay"],
   "god of war": ["gow", "kratos"],
-  "god of war ragnarok": ["gow ragnarok", "ragnarok"],
+  "god of war ragnarok": ["gow ragnarok", "ragnarok", "gow 2"],
   "ghost of tsushima": ["got", "jin sakai"],
   "batman arkham knight": ["arkham knight", "batman"],
-  "batman arkham city": ["arkham city"],
-  "marvel’s spider-man remastered": ["spiderman", "spider man", "peter parker"],
-  "marvel’s spider-man miles morales": ["miles morales"],
+  "batman arkham city": ["arkham city", "batman"],
+  "marvels spider man remastered": ["spiderman", "spider man", "peter parker"],
+  "marvels spider man miles morales": ["spiderman", "miles morales"],
 
-  // Horror
-  "resident evil village": ["re village", "re8", "ethan winters"],
+  // Horror & Others
+  "resident evil village": ["re village", "re8", "re 8", "ethan winters"],
+  "resident evil requiem": ["re9", "re 9", "requiem"],
   "silent hill f": ["silent hill"],
   "the evil within 2": ["evil within"],
-  "pacify": ["ghost game"],
-  "devour": ["coop horror"],
-  "choo-choo charles": ["choo choo charles"],
-  "five nights at freddy’s 4": ["fnaf", "fnaf 4"],
-  "friday the 13th: the game": ["jason"],
-
-  // Racing
-  "forza horizon 6": ["fh6", "forza"],
-  "grid autosport": ["grid"],
-  "wreckfest": ["car crash game"],
-
-  // Others
+  "five nights at freddys 4": ["fnaf", "fnaf 4", "fnaf4"],
+  "forza horizon 6": ["fh6", "fh 6", "forza"],
   "elden ring": ["elden"],
   "hogwarts legacy": ["harry potter"],
-  "black myth: wukong": ["wukong"],
-  "tekken 8": ["tekken"],
+  "black myth wukong": ["wukong", "bmw"],
+  "tekken 8": ["tekken", "t8"],
   "phasmophobia": ["phasmo"],
-  "escape from tarkov": ["tarkov"],
-  "ready or not": ["swat game"],
-  "sniper elite 4": ["sniper elite"]
+  "escape from tarkov": ["tarkov", "eft"],
+  "ready or not": ["swat game", "ron"],
+  "sniper elite 4": ["sniper elite", "se4"]
 };
+
+// Punctuation aur extra spaces hatane ka helper
+function normalizeText(str) {
+  return (str || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ") // :, -, ', . sab hata dega
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 const searchBox = document.getElementById("searchBox");
+const searchBtn = document.getElementById("searchBtn");
 const resultsBox = document.getElementById("search-results");
 
-searchBox.addEventListener("keyup", function () {
-  const value = this.value.toLowerCase().trim();
-
-  resultsBox.innerHTML = "";
-
-  if (value === "") {
-    resultsBox.style.display = "none";
-
-    document
-      .querySelectorAll(".category-box,.category-box-2,.category-box-6")
-      .forEach((el) => (el.style.display = ""));
-
-    document.querySelectorAll(".game-card").forEach((card) => {
-      card.style.display = "";
-    });
-
-    return;
-  }
-
-  document.querySelectorAll(".game-card").forEach((card) => {
-    const text = card.innerText.toLowerCase();
-
-    const cleanText = text.replace(/\s/g, "");
-    const cleanValue = value.replace(/\s/g, "");
-
-    let matched =
-  text.includes(value) ||
-  value.includes(text) ||
-  cleanText.includes(cleanValue) ||
-  text.split(" ").some((word) => word.startsWith(cleanValue));
-
-  for (const game in searchKeywords) {
-    if (
-      (
-        text.includes(game) ||
-        text.includes(game.replace(/:/g, ""))
-      ) &&
-      searchKeywords[game].some(keyword =>
-        keyword.toLowerCase().includes(value)
-      )
-    ) {
-      matched = true;
-    }
-  }
-
-
-    if (matched) {
-      const clone = card.cloneNode(true);
-
-      if (card.closest("[id^='android-']")) {
-        clone.classList.add("android-game");
+if (searchBtn && searchBox) {
+  searchBtn.addEventListener("click", () => {
+    if (searchBox.value.trim() && resultsBox && resultsBox.style.display !== "none") {
+      resultsBox.scrollIntoView({ behavior: "smooth", block: "center" });
     } else {
-        clone.classList.add("pc-game");
-    }
-
-resultsBox.appendChild(clone);
-      
-    }
-    if (resultsBox.children.length > 0) {
-      resultsBox.style.display = "flex";
-
-      resultsBox.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
-    } else {
-      resultsBox.style.display = "none";
+      searchBox.focus();
     }
   });
+}
 
-  resultsBox.style.display = "flex";
-  const seen = new Set();
+// Mobile menu auto-close on link click & keyboard support
+document.querySelectorAll(".nav-links a").forEach((link) => {
+  link.addEventListener("click", () => {
+    const navLinks = document.querySelector(".nav-links");
+    if (navLinks) navLinks.classList.remove("active");
+  });
+});
 
-  document.querySelectorAll(".game-card").forEach((card) => {
-    let text = card.innerText.toLowerCase().trim();
+const menuBtn = document.querySelector(".menu-btn");
+if (menuBtn) {
+  menuBtn.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      if (typeof toggleMenu === "function") toggleMenu();
+    }
+  });
+}
 
-    if (seen.has(text)) {
-      card.style.display = "none";
+if (searchBox && resultsBox) {
+  searchBox.addEventListener("input", function () {
+    const rawValue = this.value;
+    const value = normalizeText(rawValue);
+    const noSpaceValue = value.replace(/\s/g, "");
+
+    resultsBox.innerHTML = "";
+
+    if (!value) {
+      resultsBox.style.display = "none";
       return;
     }
 
-    seen.add(text);
+    // Sirf main sections ke cards lo (resultsBox ke andar wale nahi)
+    const allCards = document.querySelectorAll("section .game-card");
+    const seenGames = new Set();
 
-    let matched = text.includes(value);
+    allCards.forEach((card) => {
+      const h3 = card.querySelector("h3");
+      const img = card.querySelector("img");
+      const title = normalizeText(h3 ? h3.textContent : card.textContent);
+      const altText = normalizeText(img ? img.getAttribute("alt") : "");
+      const dataKeywords = normalizeText(card.getAttribute("data-keywords"));
+      const fullHiddenText = normalizeText(card.textContent);
 
-    for (const game in searchKeywords) {
-      if (
-        (
-          text.includes(game) ||
-          text.includes(game.replace(/:/g, ""))
-        ) &&
-        searchKeywords[game].some(keyword =>
-          keyword.toLowerCase().includes(value)
-        )
-      ) {
-        matched = true;
+      // Duplicate cards skip karo (jaise trending slider mein 2 baar hain)
+      const isAndroid = Boolean(card.closest("[id^='android-']"));
+      const uniqueKey = `${title}-${isAndroid ? "android" : "pc"}`;
+      if (seenGames.has(uniqueKey) || title.includes("game name here")) return;
+
+      // Search pool banao
+      let searchPool = `${title} ${altText} ${dataKeywords} ${fullHiddenText}`;
+
+      // searchKeywords object se extra keywords add karo
+      for (const gameKey in searchKeywords) {
+        const cleanKey = normalizeText(gameKey);
+        if (title.includes(cleanKey) || cleanKey.includes(title)) {
+          searchPool += " " + searchKeywords[gameKey].map(normalizeText).join(" ");
+        }
       }
-    }
 
-card.style.display = matched ? "" : "none";
+      const noSpacePool = searchPool.replace(/\s/g, "");
+      const queryWords = value.split(" ");
+
+      // Match conditions:
+      // 1. Direct match ya bina space match (gta6 == gta 6)
+      // 2. Har word match ho (jaise "gta 6" ya "nfs mw")
+      const matched =
+        searchPool.includes(value) ||
+        noSpacePool.includes(noSpaceValue) ||
+        queryWords.every((word) => searchPool.includes(word));
+
+      if (matched) {
+        seenGames.add(uniqueKey);
+        const clone = card.cloneNode(true);
+        clone.classList.add(isAndroid ? "android-game" : "pc-game");
+        resultsBox.appendChild(clone);
+      }
+    });
+
+    if (resultsBox.children.length > 0) {
+      resultsBox.style.display = "flex";
+    } else {
+      resultsBox.style.display = "flex";
+      resultsBox.innerHTML = `<p style="color:#fff; padding:20px; width:100%; text-align:center;">No games found for "${rawValue}"</p>`;
+    }
   });
-});
+}
 
 // =========================
 // SCROLL PROGRESS BAR
@@ -211,14 +206,18 @@ window.addEventListener("scroll", () => {
 // =========================
 
 document.querySelectorAll(".games-grid").forEach((grid) => {
-  if (!grid.parentNode) return;
+  if (!grid.parentNode || grid.id === "search-results") return;
 
-  const leftArrow = document.createElement("div");
+  const leftArrow = document.createElement("button");
+  leftArrow.type = "button";
   leftArrow.className = "slider-hint left";
+  leftArrow.setAttribute("aria-label", "Scroll games left");
   leftArrow.innerHTML = "❮";
 
-  const rightArrow = document.createElement("div");
+  const rightArrow = document.createElement("button");
+  rightArrow.type = "button";
   rightArrow.className = "slider-hint right";
+  rightArrow.setAttribute("aria-label", "Scroll games right");
   rightArrow.innerHTML = "❯";
 
   const wrapper = document.createElement("div");
@@ -229,6 +228,14 @@ document.querySelectorAll(".games-grid").forEach((grid) => {
   wrapper.appendChild(leftArrow);
   wrapper.appendChild(rightArrow);
   wrapper.appendChild(grid);
+
+  leftArrow.addEventListener("click", () => {
+    grid.scrollBy({ left: -340, behavior: "smooth" });
+  });
+
+  rightArrow.addEventListener("click", () => {
+    grid.scrollBy({ left: 340, behavior: "smooth" });
+  });
 });
 
 // =========================
@@ -265,13 +272,14 @@ document.querySelectorAll(".games-grid").forEach((grid) => {
   autoScrollGrid();
 
   grid.addEventListener("wheel", (e) => {
+    if (grid.scrollWidth <= grid.clientWidth + 2) return;
     e.preventDefault();
 
     grid.scrollBy({
       left: e.deltaY * 2,
       behavior: "smooth",
     });
-  });
+  }, { passive: false });
 });
 
 // =========================
@@ -362,12 +370,14 @@ document.querySelectorAll(".games-grid").forEach((grid) => {
 
 const goTopBtn = document.getElementById("goTop");
 
-goTopBtn.addEventListener("click", () => {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth",
+if (goTopBtn) {
+  goTopBtn.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   });
-});
+}
 // =========================
 // HERO BACKGROUND SLIDER
 // =========================
@@ -437,267 +447,159 @@ const jarvisMessages =
 document.getElementById("jarvis-messages");
 
 // =========================
-// OPEN CHAT
+// OPEN / CLOSE JARVIS CHAT
 // =========================
 
-if (jarvisToggle) {
+if (jarvisToggle && jarvisChat) {
   jarvisToggle.addEventListener("click", () => {
-
-    if (jarvisChat.style.display === "flex") {
-      jarvisChat.style.display = "none";
-    } else {
-      jarvisChat.style.display = "flex";
-    }
-
+    jarvisChat.style.display =
+      jarvisChat.style.display === "flex" ? "none" : "flex";
   });
 }
 
-
-// =========================
-// CLOSE CHAT
-// =========================
-
-if (jarvisClose) {
-
-jarvisClose.addEventListener("click", () => {
-
-
-jarvisChat.style.display = "none";
-
-
-});
-
+if (jarvisClose && jarvisChat) {
+  jarvisClose.addEventListener("click", () => {
+    jarvisChat.style.display = "none";
+  });
 }
 
 // =========================
 // SEND MESSAGE
 // =========================
 
-async function sendJarvisMessage() {
-
-  const jarvisInput =
-  document.getElementById("jarvis-input");
-  
-  const jarvisMessages =
-  document.getElementById("jarvis-messages");
-  
-  if (!jarvisInput || !jarvisMessages) {
-  console.log("Jarvis elements not found");
-  return;
-  }
-  
-  const message =
-  jarvisInput.value.trim();
-  
-  if (!message) return;
-
-jarvisMessages.innerHTML += `     <div class="jarvis-user">
-      ${message}     </div>
-  `;
-
-jarvisInput.value = "";
-
-jarvisMessages.innerHTML += `     <div class="jarvis-bot" id="typing">
-      JARVIS is thinking...     </div>
-  `;
-
-jarvisMessages.scrollTop =
-jarvisMessages.scrollHeight;
-
-try {
-
-const res = await fetch(
-  `https://jarvis.sagarverma95604-a99.workers.dev/?q=${encodeURIComponent(message)}`
-);
-
-const data =
-await res.json();
-
-const typing =
-document.getElementById("typing");
-
-if (typing) typing.remove();
-
-jarvisMessages.innerHTML += `
-  <div class="jarvis-bot">
-    ${data.answer || "No response received."}
-  </div>
-`;
-
-
-} catch (error) {
-
-
-const typing =
-document.getElementById("typing");
-
-if (typing) typing.remove();
-
-jarvisMessages.innerHTML += `
-  <div class="jarvis-bot">
-    Server is currently unavailable.
-  </div>
-`;
-
-console.error(error);
-
-
+function appendJarvisBubble(container, className, text, id) {
+  const el = document.createElement("div");
+  el.className = className;
+  if (id) el.id = id;
+  el.textContent = text;
+  container.appendChild(el);
+  return el;
 }
 
-jarvisMessages.scrollTop =
-jarvisMessages.scrollHeight;
+async function sendJarvisMessage() {
+  const input = document.getElementById("jarvis-input");
+  const messages = document.getElementById("jarvis-messages");
 
+  if (!input || !messages) return;
+
+  const message = input.value.trim();
+  if (!message) return;
+
+  appendJarvisBubble(messages, "jarvis-user", message);
+  input.value = "";
+
+  const typingEl = appendJarvisBubble(
+    messages,
+    "jarvis-bot",
+    "JARVIS is thinking...",
+    "typing"
+  );
+
+  messages.scrollTop = messages.scrollHeight;
+
+  try {
+    const res = await fetch(
+      `https://jarvis.sagarverma95604-a99.workers.dev/?q=${encodeURIComponent(message)}`
+    );
+
+    const data = await res.json();
+    if (typingEl && typingEl.parentNode) typingEl.remove();
+
+    appendJarvisBubble(
+      messages,
+      "jarvis-bot",
+      data.answer || "No response received."
+    );
+  } catch (error) {
+    if (typingEl && typingEl.parentNode) typingEl.remove();
+
+    appendJarvisBubble(
+      messages,
+      "jarvis-bot",
+      "Server is currently unavailable."
+    );
+
+    console.error(error);
+  }
+
+  messages.scrollTop = messages.scrollHeight;
 }
 
 // =========================
-// SEND BUTTON
+// SEND BUTTON & ENTER KEY
 // =========================
 
 window.addEventListener("load", () => {
-
-  const sendBtn =
-  document.getElementById("jarvis-send");
-
-  const input =
-  document.getElementById("jarvis-input");
+  const sendBtn = document.getElementById("jarvis-send");
+  const input = document.getElementById("jarvis-input");
 
   if (sendBtn) {
-
-    sendBtn.onclick = () => {
+    sendBtn.addEventListener("click", () => {
       sendJarvisMessage();
-    };
-
+    });
   }
 
   if (input) {
-
     input.addEventListener("keydown", (e) => {
-
       if (e.key === "Enter") {
+        e.preventDefault();
         sendJarvisMessage();
       }
-
     });
-
   }
-
 });
 
-
-
 // =========================
-// ENTER KEY
+// TOOLTIP ROTATORS
 // =========================
 
-if (jarvisInput) {
-
-jarvisInput.addEventListener(
-"keypress",
-(e) => {
-
-  if (e.key === "Enter") {
-
-    sendJarvisMessage();
-
-  }
-
-}
-
-
-);
-
-}
-
-// =========================
-// TOOLTIP ROTATOR
-// =========================
-
-const tips = [
+const jarvisTips = [
   "Need Help?",
   "Fix DLL Errors?",
   "Linkvertise Help?",
   "Game Installation?",
   "Ask JARVIS"
-  ];
-  
-  let tip = 0;
-  
-  setInterval(() => {
-  
-  const btn =
-  document.getElementById("jarvisBtn");
-  
-  if(!btn) return;
-  
-  btn.setAttribute(
-  "data-tooltip",
-  tips[tip]
-  );
-  
+];
+
+let jarvisTipIndex = 0;
+
+setInterval(() => {
+  const btn = document.getElementById("jarvisBtn");
+  if (!btn) return;
+
+  btn.setAttribute("data-tooltip", jarvisTips[jarvisTipIndex]);
   btn.classList.add("show-tip");
-  
+
   setTimeout(() => {
-  btn.classList.remove("show-tip");
+    btn.classList.remove("show-tip");
   }, 3000);
-  
-  tip = (tip + 1) % tips.length;
-  
-  }, 7000);
-  
 
-  window.addEventListener("load", () => {
+  jarvisTipIndex = (jarvisTipIndex + 1) % jarvisTips.length;
+}, 7000);
 
-    const btn = document.getElementById("jarvisBtn");
-    const chat = document.getElementById("jarvis-chat");
-    const closeBtn = document.getElementById("jarvis-close");
-    
-    if (btn && chat) {
-      btn.onclick = () => {
-    
-        if (chat.style.display === "flex") {
-          chat.style.display = "none";
-        } else {
-          chat.style.display = "flex";
-        }
-    
-      };
-    }
-    
-    if (closeBtn && chat) {
-    closeBtn.onclick = () => {
-    chat.style.display = "none";
-    };
-    }
-    
-    const tips = [
-      "Need New Game?",
-      "Link is Broken?",
-      "Game Request?",
-      "Report an Issue?",
-      "Need Help?"
-    ];
-    
-    let tip = 0;
-    
-    setInterval(() => {
-    
-      const btn = document.querySelector(".help-btn");
-    
-      if (!btn) return;
-    
-      btn.setAttribute("data-tooltip", tips[tip]);
-    
-      btn.classList.add("show-tip");
-    
-      setTimeout(() => {
-        btn.classList.remove("show-tip");
-      }, 3500);
-    
-      tip = (tip + 1) % tips.length;
-    
-    }, 7500);
-  
-    });
+const helpTips = [
+  "Need New Game?",
+  "Link is Broken?",
+  "Game Request?",
+  "Report an Issue?",
+  "Need Help?"
+];
+
+let helpTipIndex = 0;
+
+setInterval(() => {
+  const btn = document.querySelector(".help-btn");
+  if (!btn) return;
+
+  btn.setAttribute("data-tooltip", helpTips[helpTipIndex]);
+  btn.classList.add("show-tip");
+
+  setTimeout(() => {
+    btn.classList.remove("show-tip");
+  }, 3500);
+
+  helpTipIndex = (helpTipIndex + 1) % helpTips.length;
+}, 7500);
   
     
    // =========================
@@ -715,6 +617,7 @@ window.addEventListener("load", () => {
   let offsetY = 0;
 
   header.addEventListener("mousedown", (e) => {
+    if (e.target.closest("#jarvis-close")) return;
     dragging = true;
     const rect = chat.getBoundingClientRect();
     offsetX = e.clientX - rect.left;
