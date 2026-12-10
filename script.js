@@ -592,11 +592,16 @@ function initJarvisWindowControls() {
   const chat = document.getElementById("jarvis-chat");
   const header = document.querySelector(".jarvis-header");
   const resizeTl = document.getElementById("jarvis-resize-tl");
+  const resizeBr = document.getElementById("jarvis-resize-br");
 
   if (!chat || !header) return;
 
+  const EDGE_PAD = 8;
+  const MIN_W = 240;
+  const MIN_H = 260;
+
   let dragging = false;
-  let resizing = false;
+  let resizeMode = null; // "tl" | "br" | null
   let offsetX = 0;
   let offsetY = 0;
   let startX = 0;
@@ -606,19 +611,40 @@ function initJarvisWindowControls() {
   let startLeft = 0;
   let startTop = 0;
 
-  function startDrag(clientX, clientY) {
-    dragging = true;
-    const rect = chat.getBoundingClientRect();
-    offsetX = clientX - rect.left;
-    offsetY = clientY - rect.top;
+  function lockToLeftTop(rect) {
     chat.style.left = rect.left + "px";
     chat.style.top = rect.top + "px";
     chat.style.right = "auto";
     chat.style.bottom = "auto";
   }
 
-  function startResizeTl(clientX, clientY) {
-    resizing = true;
+  function clampPosition(left, top) {
+    const maxLeft = Math.max(EDGE_PAD, window.innerWidth - chat.offsetWidth - EDGE_PAD);
+    const maxTop = Math.max(EDGE_PAD, window.innerHeight - chat.offsetHeight - EDGE_PAD);
+    return {
+      left: Math.min(Math.max(EDGE_PAD, left), maxLeft),
+      top: Math.min(Math.max(EDGE_PAD, top), maxTop)
+    };
+  }
+
+  function startDrag(clientX, clientY) {
+    dragging = true;
+    resizeMode = null;
+    const rect = chat.getBoundingClientRect();
+    offsetX = clientX - rect.left;
+    offsetY = clientY - rect.top;
+    lockToLeftTop(rect);
+  }
+
+  function moveDrag(clientX, clientY) {
+    const clamped = clampPosition(clientX - offsetX, clientY - offsetY);
+    chat.style.left = clamped.left + "px";
+    chat.style.top = clamped.top + "px";
+  }
+
+  function startResize(mode, clientX, clientY) {
+    resizeMode = mode;
+    dragging = false;
     const rect = chat.getBoundingClientRect();
     startX = clientX;
     startY = clientY;
@@ -626,79 +652,108 @@ function initJarvisWindowControls() {
     startHeight = rect.height;
     startLeft = rect.left;
     startTop = rect.top;
-    chat.style.left = startLeft + "px";
-    chat.style.top = startTop + "px";
-    chat.style.right = "auto";
-    chat.style.bottom = "auto";
+    lockToLeftTop(rect);
   }
 
-  function moveResizeTl(clientX, clientY) {
-    const minW = 300;
-    const minH = 350;
-    const rightEdge = startLeft + startWidth;
-    const bottomEdge = startTop + startHeight;
+  function moveResize(clientX, clientY) {
+    if (resizeMode === "tl") {
+      const rightEdge = Math.min(startLeft + startWidth, window.innerWidth - EDGE_PAD);
+      const bottomEdge = Math.min(startTop + startHeight, window.innerHeight - EDGE_PAD);
 
-    let newLeft = Math.max(10, Math.min(startLeft + (clientX - startX), rightEdge - minW));
-    let newTop = Math.max(10, Math.min(startTop + (clientY - startY), bottomEdge - minH));
+      const newLeft = Math.max(
+        EDGE_PAD,
+        Math.min(startLeft + (clientX - startX), rightEdge - MIN_W)
+      );
+      const newTop = Math.max(
+        EDGE_PAD,
+        Math.min(startTop + (clientY - startY), bottomEdge - MIN_H)
+      );
 
-    chat.style.left = newLeft + "px";
-    chat.style.top = newTop + "px";
-    chat.style.width = (rightEdge - newLeft) + "px";
-    chat.style.height = (bottomEdge - newTop) + "px";
+      chat.style.left = newLeft + "px";
+      chat.style.top = newTop + "px";
+      chat.style.width = (rightEdge - newLeft) + "px";
+      chat.style.height = (bottomEdge - newTop) + "px";
+    } else if (resizeMode === "br") {
+      const maxW = Math.max(MIN_W, window.innerWidth - startLeft - EDGE_PAD);
+      const maxH = Math.max(MIN_H, window.innerHeight - startTop - EDGE_PAD);
+
+      const newWidth = Math.min(Math.max(MIN_W, startWidth + (clientX - startX)), maxW);
+      const newHeight = Math.min(Math.max(MIN_H, startHeight + (clientY - startY)), maxH);
+
+      chat.style.width = newWidth + "px";
+      chat.style.height = newHeight + "px";
+    }
   }
 
   header.addEventListener("mousedown", (e) => {
-    if (e.target.closest("#jarvis-close, #jarvis-resize-tl")) return;
+    if (e.target.closest("#jarvis-close, #jarvis-resize-tl, #jarvis-resize-br")) return;
     startDrag(e.clientX, e.clientY);
   });
 
   header.addEventListener("touchstart", (e) => {
-    if (e.target.closest("#jarvis-close, #jarvis-resize-tl")) return;
+    if (e.target.closest("#jarvis-close, #jarvis-resize-tl, #jarvis-resize-br")) return;
+    if (e.cancelable) e.preventDefault();
     startDrag(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: false });
+
+  [
+    [resizeTl, "tl"],
+    [resizeBr, "br"]
+  ].forEach(([handle, mode]) => {
+    if (!handle) return;
+
+    handle.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      startResize(mode, e.clientX, e.clientY);
+    });
+
+    handle.addEventListener("touchstart", (e) => {
+      if (e.cancelable) e.preventDefault();
+      e.stopPropagation();
+      startResize(mode, e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: false });
   });
 
-  if (resizeTl) {
-    resizeTl.addEventListener("mousedown", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      startResizeTl(e.clientX, e.clientY);
-    });
-
-    resizeTl.addEventListener("touchstart", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      startResizeTl(e.touches[0].clientX, e.touches[0].clientY);
-    });
-  }
-
   document.addEventListener("mousemove", (e) => {
-    if (resizing) {
-      moveResizeTl(e.clientX, e.clientY);
+    if (resizeMode) {
+      moveResize(e.clientX, e.clientY);
       return;
     }
-    if (!dragging) return;
-    chat.style.left = (e.clientX - offsetX) + "px";
-    chat.style.top = (e.clientY - offsetY) + "px";
+    if (dragging) {
+      moveDrag(e.clientX, e.clientY);
+    }
   });
 
   document.addEventListener("touchmove", (e) => {
-    if (resizing) {
-      moveResizeTl(e.touches[0].clientX, e.touches[0].clientY);
-      return;
+    if (!resizeMode && !dragging) return;
+    if (e.cancelable) e.preventDefault();
+
+    const touch = e.touches[0];
+    if (resizeMode) {
+      moveResize(touch.clientX, touch.clientY);
+    } else if (dragging) {
+      moveDrag(touch.clientX, touch.clientY);
     }
-    if (!dragging) return;
-    chat.style.left = (e.touches[0].clientX - offsetX) + "px";
-    chat.style.top = (e.touches[0].clientY - offsetY) + "px";
-  });
+  }, { passive: false });
 
-  document.addEventListener("mouseup", () => {
+  function endInteraction() {
     dragging = false;
-    resizing = false;
-  });
+    resizeMode = null;
+  }
 
-  document.addEventListener("touchend", () => {
-    dragging = false;
-    resizing = false;
+  document.addEventListener("mouseup", endInteraction);
+  document.addEventListener("touchend", endInteraction);
+  document.addEventListener("touchcancel", endInteraction);
+
+  window.addEventListener("resize", () => {
+    if (getComputedStyle(chat).display === "none") return;
+    if (chat.style.left && chat.style.left !== "auto") {
+      const rect = chat.getBoundingClientRect();
+      const clamped = clampPosition(rect.left, rect.top);
+      chat.style.left = clamped.left + "px";
+      chat.style.top = clamped.top + "px";
+    }
   });
 }
 

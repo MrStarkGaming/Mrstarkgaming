@@ -1059,6 +1059,7 @@ JARVIS AI CHAT
 #jarvis-messages{
   flex:1;
   overflow-y:auto;
+  overscroll-behavior:contain;
   padding:15px;
   scrollbar-width:none;
 }
@@ -1079,9 +1080,10 @@ JARVIS AI CHAT
   display:none;
   flex-direction:column;
 
-  resize:both;
-  min-width:300px;
-  min-height:350px;
+  min-width:240px;
+  min-height:260px;
+  max-width:calc(100vw - 16px);
+  max-height:calc(100vh - 16px);
 
   background:#0b1118;
 
@@ -1095,15 +1097,24 @@ JARVIS AI CHAT
   box-shadow:0 0 30px rgba(0,191,255,.25);
 }
 
-#jarvis-resize-tl{
+#jarvis-resize-tl,
+#jarvis-resize-br{
   position:absolute;
-  top:0;
-  left:0;
-  width:18px;
-  height:18px;
+  width:24px;
+  height:24px;
   cursor:nwse-resize;
   z-index:20;
   touch-action:none;
+}
+
+#jarvis-resize-tl{
+  top:0;
+  left:0;
+}
+
+#jarvis-resize-br{
+  bottom:0;
+  right:0;
 }
 
 #jarvis-resize-tl::before{
@@ -1111,21 +1122,36 @@ JARVIS AI CHAT
   position:absolute;
   top:5px;
   left:5px;
-  width:8px;
-  height:8px;
-  border-top:2px solid rgba(0,191,255,.75);
-  border-left:2px solid rgba(0,191,255,.75);
+  width:9px;
+  height:9px;
+  border-top:2px solid rgba(0,191,255,.8);
+  border-left:2px solid rgba(0,191,255,.8);
   border-top-left-radius:3px;
   transition:border-color .2s ease;
 }
 
-#jarvis-resize-tl:hover::before{
+#jarvis-resize-br::before{
+  content:"";
+  position:absolute;
+  bottom:5px;
+  right:5px;
+  width:9px;
+  height:9px;
+  border-bottom:2px solid rgba(0,191,255,.8);
+  border-right:2px solid rgba(0,191,255,.8);
+  border-bottom-right-radius:3px;
+  transition:border-color .2s ease;
+}
+
+#jarvis-resize-tl:hover::before,
+#jarvis-resize-br:hover::before{
   border-color:#fff;
 }
   
 .jarvis-header{
   cursor:move;
   user-select:none;
+  touch-action:none;
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -1467,10 +1493,18 @@ JARVIS AI CHAT
 
   /* JARVIS CHAT WINDOW */
   #jarvis-chat{
-    width:92% !important;
-    height:70vh !important;
-    right:4% !important;
-    bottom:80px !important;
+    width:92%;
+    height:65vh;
+    right:4%;
+    bottom:80px;
+    min-width:240px;
+    min-height:260px;
+  }
+
+  #jarvis-resize-tl,
+  #jarvis-resize-br{
+    width:28px;
+    height:28px;
   }
   
   /* FLOATING BUTTONS */
