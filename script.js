@@ -427,40 +427,46 @@ if (heroBg) {
 // JARVIS AI
 // =========================
 
+function initJarvisChat() {
+  const jarvisToggle = document.getElementById("jarvisBtn");
+  const jarvisChat = document.getElementById("jarvis-chat");
+  const jarvisClose = document.getElementById("jarvis-close");
+  const jarvisSend = document.getElementById("jarvis-send");
+  const jarvisInput = document.getElementById("jarvis-input");
 
-const jarvisToggle =
-document.getElementById("jarvisBtn");
+  if (jarvisToggle && jarvisChat) {
+    jarvisToggle.addEventListener("click", () => {
+      const isOpen = getComputedStyle(jarvisChat).display !== "none";
+      jarvisChat.style.display = isOpen ? "none" : "flex";
+    });
+  }
 
-const jarvisChat =
-document.getElementById("jarvis-chat");
+  if (jarvisClose && jarvisChat) {
+    jarvisClose.addEventListener("click", () => {
+      jarvisChat.style.display = "none";
+    });
+  }
 
-const jarvisClose =
-document.getElementById("jarvis-close");
+  if (jarvisSend) {
+    jarvisSend.addEventListener("click", () => {
+      sendJarvisMessage();
+    });
+  }
 
-const jarvisSend =
-document.getElementById("jarvis-send");
-
-const jarvisInput =
-document.getElementById("jarvis-input");
-
-const jarvisMessages =
-document.getElementById("jarvis-messages");
-
-// =========================
-// OPEN / CLOSE JARVIS CHAT
-// =========================
-
-if (jarvisToggle && jarvisChat) {
-  jarvisToggle.addEventListener("click", () => {
-    jarvisChat.style.display =
-      jarvisChat.style.display === "flex" ? "none" : "flex";
-  });
+  if (jarvisInput) {
+    jarvisInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        sendJarvisMessage();
+      }
+    });
+  }
 }
 
-if (jarvisClose && jarvisChat) {
-  jarvisClose.addEventListener("click", () => {
-    jarvisChat.style.display = "none";
-  });
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initJarvisChat);
+} else {
+  initJarvisChat();
 }
 
 // =========================
@@ -524,30 +530,6 @@ async function sendJarvisMessage() {
 
   messages.scrollTop = messages.scrollHeight;
 }
-
-// =========================
-// SEND BUTTON & ENTER KEY
-// =========================
-
-window.addEventListener("load", () => {
-  const sendBtn = document.getElementById("jarvis-send");
-  const input = document.getElementById("jarvis-input");
-
-  if (sendBtn) {
-    sendBtn.addEventListener("click", () => {
-      sendJarvisMessage();
-    });
-  }
-
-  if (input) {
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        sendJarvisMessage();
-      }
-    });
-  }
-});
 
 // =========================
 // TOOLTIP ROTATORS
