@@ -4,7 +4,9 @@
   box-shadow:0 18px 55px rgba(0,0,0,.78);
   padding:0; width:min(640px,calc(100vw - 20px)); max-width:calc(100vw - 20px); max-height:92vh; max-height:92dvh;
   overflow-y:auto; overscroll-behavior:contain; margin:auto;
+  scrollbar-width:none; -ms-overflow-style:none;
 }
+#sm-info::-webkit-scrollbar {display:none}
 #sm-info::backdrop {background:#01060dd9; backdrop-filter:blur(6px)}
 html:has(#sm-info[open]) {overflow:hidden}
 
@@ -94,18 +96,21 @@ html:has(#sm-info[open]) {overflow:hidden}
   --accent:#60daff; --tint:96,218,255;
   border-radius:14px;overflow:hidden;display:grid;align-items:center;
   grid-template-columns:36% minmax(0,1fr);gap:16px;padding:14px;container-type:inline-size;
-  background:linear-gradient(140deg,rgba(var(--tint),.12),transparent 85%),#070d16;
-  border:1px solid rgba(var(--tint),.42);
+  background-color:#070d16;
+  background-image:linear-gradient(140deg,rgba(var(--tint),.14),rgba(7,13,22,.96) 75%);
+  border:1px solid rgba(var(--tint),.48);
   animation:fp-light 4s ease-in-out infinite alternate;
   transition:transform .25s,box-shadow .25s;
+  box-sizing:border-box;
 }
 .fp-plak {
   --accent:#ff3b4a; --tint:255,59,74; animation-delay:-4s;
-  background:linear-gradient(135deg,rgba(120,255,168,.09) 0%,rgba(255,59,74,.16) 56%,#090d14 100%);
+  background-color:#070d16;
+  background-image:linear-gradient(140deg,rgba(255,59,74,.16),rgba(7,13,22,.98) 78%);
 }
 .fp-plak .fp-content .sm-tag {color:#78ffa8}
-.fp-plak .fp-visual {background:#0b0e14; border:1px solid rgba(255,255,255,.08)}
-.fp-plak .fp-visual img {object-fit:contain; padding:4px; box-sizing:border-box}
+.fp-plak .fp-visual {background:#0b0e14}
+.fp-plak .fp-visual img {object-fit:cover; object-position:center; padding:0}
 .fp-plak .sm-buy {background:#ff3b4a; color:#ffffff}
 .fp-plak .sm-buy:hover {background:#ff5866; color:#ffffff; filter:none}
 @keyframes fp-light {to{border-color:rgba(var(--tint),.88)}}
@@ -136,12 +141,10 @@ html:has(#sm-info[open]) {overflow:hidden}
 }
 @media(min-width:761px){.fp-heading .fp-controls:not([hidden]){display:none}}
 @media(max-width:760px){
-  .fp-controls button {background:#122032;border:1px solid #52718b;color:white;border-radius:50%;width:40px;height:40px;cursor:pointer;font:22px system-ui}
-  .fp-controls button:disabled {opacity:.4;cursor:default}
-  .fp-controls:not([hidden]) {gap:5px}
+  .fp-heading .fp-controls {display:none !important}
   #featured-products {margin:16px auto 22px}
-  #fp-list {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:thin;scrollbar-color:#54809d transparent;padding-bottom:10px}
-  .fp-card {flex:0 0 93%;box-sizing:border-box;scroll-snap-align:start}
+  #fp-list {display:grid; grid-template-columns:1fr; gap:14px; overflow:visible; padding-bottom:0}
+  .fp-card {width:100%}
   .sm-tag {font-size:10px;letter-spacing:.8px}
   .sm-actions>* {flex:auto}
   .sm-buy,#sm-more {padding:10px;font-size:14px}
