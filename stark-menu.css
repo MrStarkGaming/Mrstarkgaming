@@ -26,10 +26,10 @@ html:has(#sm-info[open]) {overflow:hidden}
 .sm-dismiss {position:absolute; z-index:1; right:10px; top:10px; width:44px; padding:0; font-size:27px; border-radius:50%; background:#06101bee}
 #sm-info .sm-copy {padding:12px 26px 22px}
 #sm-info h2 {font-size:clamp(30px,6vw,40px)}
-#sm-info ul {padding:0; margin:16px 0 20px; list-style:none}
-#sm-info li {display:flex;gap:12px; font:400 15px/1.4 system-ui; color:#c7d9e6; margin:10px 0}
+#sm-info ul {padding:0; margin:12px 0 16px; list-style:none}
+#sm-info li {display:flex;gap:12px; font:400 14px/1.35 system-ui; color:#c7d9e6; margin:8px 0}
 #sm-info i {width:18px; text-align:center; color:#60daff; margin-top:4px}
-#sm-info b {color:white}
+#sm-info b {display:block;color:white}
 #sm-info .sm-buy {width:100%}
 #sm-info small {display:block; margin-top:10px; text-align:center; color:#a5bacb}
 #home.stark-hero {min-height:0;padding:92px 0 32px}
@@ -93,3 +93,6 @@ html:has(#sm-info[open]) {overflow:hidden}
 @media (min-width:761px) and (max-width:932px), (max-width:492px) {
   .fp-card {gap:8px 12px;padding:12px}
 }
+
+#sm-info .sm-art {max-height:21dvh;aspect-ratio:auto;height:210px;background-color:#040b11}
+#sm-info .sm-dismiss {position:sticky;float:right;margin:10px 10px -54px 0}
