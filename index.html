@@ -92,22 +92,30 @@
     </header>
 
     <dialog id="sm-info" aria-labelledby="sm-title">
-        <button type="button" class="sm-dismiss" aria-label="Close Stark Menu preview" autofocus>×</button>
-        <div class="sm-art" role="img" aria-label="Stark Menu drift controls and the Power Wheel with Planetary System selected"></div>
+        <div class="sm-slider" id="sm-slider">
+            <button type="button" class="sm-dismiss" aria-label="Close Stark Menu preview" autofocus>×</button>
+            <div class="sm-slides" id="sm-slides">
+                <!-- FUTURE SLIDES: Just add more <img src="your-image.jpg" alt="..."> tags below (arrows, dots & auto-slide turn on automatically) -->
+                <img src="stark-menu.jpg" alt="Stark Menu drift controls and the 14-Power Wheel with Planetary System selected">
+            </div>
+            <button type="button" class="sm-nav sm-prev" aria-label="Previous image" hidden>‹</button>
+            <button type="button" class="sm-nav sm-next" aria-label="Next image" hidden>›</button>
+            <div class="sm-dots" id="sm-dots" hidden></div>
+            <span class="sm-counter" id="sm-counter" hidden>1 / 1</span>
+        </div>
         <div class="sm-copy">
-            <div class="sm-tag">NFS Most Wanted (2005) &nbsp;/&nbsp; v1.3 only</div>
+            <div class="sm-tag">NFS Most Wanted (2005) &nbsp;·&nbsp; v1.3 Only &nbsp;·&nbsp; 64-bit Windows</div>
             <h2 id="sm-title">Stark Menu <span>V2.0</span></h2>
-            <ul>
-                <li><i aria-hidden="true" class="fa-solid fa-shield-halved"></i><span><b>Never Busted</b> Keep the chase going even when cops box you in.</span></li>
-                <li><i aria-hidden="true" class="fa-solid fa-money-bill-wave"></i><span><b>Add Money</b> Choose how much cash to add to your career.</span></li>
-                <li><i aria-hidden="true" class="fa-solid fa-gauge-high"></i><span><b>Unlimited Nitro & Speedbreaker</b> Boost or slow down time without running out.</span></li>
-                <li><i aria-hidden="true" class="fa-solid fa-car-side"></i><span><b>Car controls</b> Car God Mode, No Traffic and Dynamic Drift.</span></li>
-                <li><i aria-hidden="true" class="fa-solid fa-bolt"></i><span><b>Power Wheel</b> Switch between Unibeam, Twin Minigun, Megatron Mode and more.</span></li>
-                <li><i aria-hidden="true" class="fa-solid fa-film"></i><span><b>Stark Studio & Stark Vibe</b> Cut edits to music or make your car dance to the beat.</span></li>
-                <li><i aria-hidden="true" class="fa-solid fa-camera"></i><span><b>Custom Camera</b> Shoot 360° photos or teleport to the camera.</span></li>
+            <ul class="sm-features">
+                <li><i aria-hidden="true" class="fa-solid fa-bolt"></i><span><b>14-Power Wheel (Hold Q)</b> 8 categories with 23% slow-mo: Unibeam, Kamehameha, Thor Lightning, Storm Vortex, Twin Minigun, Gravity Grab, Planetary System, Pulse Shield, Megatron Mode, Traffic Moses, Magnetic Train, Speed Vampire, Nova Pulse &amp; Absolute Zero.</span></li>
+                <li><i aria-hidden="true" class="fa-solid fa-film"></i><span><b>Stark Studio (Auto-Funk / Beat Editor)</b> Auto beat-synced Phonk Edit (56 camera angles), Quick Edit, Cinematic, Orbit &amp; Gameplay in 9:16 Reels or 16:9 Wide (up to 60 FPS MP4 via NVENC/QSV/AMF/x264) with custom MP3/WAV/FLAC tracks.</span></li>
+                <li><i aria-hidden="true" class="fa-solid fa-music"></i><span><b>Stark Vibe (Car Dance)</b> Beat-synced car dance in free roam with Auto-Play or 6-lane rhythm mode (U/J/K/I/L/O) &amp; tunable DanceStrength.</span></li>
+                <li><i aria-hidden="true" class="fa-solid fa-car-burst"></i><span><b>Dynamic &amp; Auto Drift</b> Long Arc Drift physics with Z / Middle-Mouse hold, Auto Drift toggle, and tunable Strength &amp; Angle in StarkControls.ini.</span></li>
+                <li><i aria-hidden="true" class="fa-solid fa-camera"></i><span><b>8K 360° Panorama + Viewer</b> Captures GPano 4K/8K 360° screenshots with HUD hidden, viewable offline in the built-in 360 Viewer.html.</span></li>
+                <li><i aria-hidden="true" class="fa-solid fa-shield-halved"></i><span><b>F7 Trainer &amp; Police Controls</b> Never Busted, Add Career Cash, Unlimited Nitro &amp; Speedbreaker, Car God Mode, No Traffic, Teleport to Camera, Airbreak &amp; Unlock All Sliders.</span></li>
             </ul>
-            <a class="sm-buy" href="https://stark-menu-store.sagarverma95604-a99.workers.dev/" target="_blank" rel="noopener noreferrer">Buy Now <span aria-hidden="true">↗</span></a>
-            <small>64-bit Windows &nbsp;·&nbsp; One PC per licence</small>
+            <a class="sm-buy" href="https://stark-menu-store.sagarverma95604-a99.workers.dev/" target="_blank" rel="noopener noreferrer">Buy Official License <span aria-hidden="true">↗</span></a>
+            <small>Lifetime Access · Free Auto-Updates · 1 PC HWID (15-Day Reset)</small>
         </div>
     </dialog>
     <!-- ========================================= -->
@@ -162,9 +170,9 @@
             <article class="fp-card">
                 <div class="sm-art" role="img" aria-label="Dynamic Drift controls and the Power Wheel with Planetary System selected"></div>
                 <div class="fp-content">
-                    <div class="sm-tag">NFS Most Wanted (2005) · v1.3 only</div>
+                    <div class="sm-tag">NFS Most Wanted (2005) · v1.3 Only</div>
                     <h3>Stark Menu <span>V2.0</span></h3>
-                    <p>Never Busted · Add Money · Unlimited Nitro · Power&nbsp;Wheel</p>
+                    <p>14-Power Wheel (Hold Q) · Auto-Funk Beat Editor · Dynamic Drift · 8K 360° · Never Busted</p>
                     <div class="sm-actions">
                         <a class="sm-buy" href="https://stark-menu-store.sagarverma95604-a99.workers.dev/" target="_blank" rel="noopener noreferrer">Buy Now <span aria-hidden="true">↗</span></a>
                         <button type="button" hidden id="sm-more" aria-haspopup="dialog" aria-controls="sm-info">Features</button>

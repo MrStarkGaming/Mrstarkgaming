@@ -1,14 +1,55 @@
 #sm-info {
   box-sizing:border-box; color:#f5fbff; background:#06101b;
-  border:1px solid #28506a; border-radius:20px; overflow:hidden;
-  box-shadow:0 14px 45px #0006;
+  border:1px solid #2b5876; border-radius:20px; overflow:hidden;
+  box-shadow:0 18px 55px rgba(0,0,0,.78);
+  padding:0; width:min(640px,calc(100vw - 20px)); max-width:calc(100vw - 20px); max-height:92vh; max-height:92dvh;
+  overflow-y:auto; overscroll-behavior:contain; margin:auto;
 }
+#sm-info::backdrop {background:#01060dd9; backdrop-filter:blur(6px)}
+html:has(#sm-info[open]) {overflow:hidden}
+
 .sm-art {
   background:url("stark-menu.jpg") center / contain no-repeat;
   aspect-ratio:1.86;
 }
+.sm-slider {
+  position:relative; width:100%; aspect-ratio:16/9; max-height:270px;
+  background:#040b11; overflow:hidden; border-bottom:1px solid rgba(96,218,255,.18);
+}
+.sm-slides {
+  display:flex; width:100%; height:100%;
+  transition:transform .38s cubic-bezier(.22,.61,.36,1);
+}
+.sm-slides img {
+  flex:0 0 100%; width:100%; height:100%; object-fit:contain; display:block;
+}
+.sm-nav[hidden], .sm-dots[hidden], .sm-counter[hidden] {display:none !important}
+.sm-nav {
+  position:absolute; top:50%; transform:translateY(-50%); z-index:4;
+  width:36px; height:36px; border-radius:50%; border:1px solid rgba(96,218,255,.45);
+  background:rgba(6,16,27,.82); color:#fff; font:700 22px/1 system-ui;
+  cursor:pointer; display:grid; place-items:center; transition:background .2s,border-color .2s;
+}
+.sm-nav:hover {background:#0d2740; border-color:#60daff}
+.sm-prev {left:10px}
+.sm-next {right:10px}
+.sm-dots {
+  position:absolute; left:50%; bottom:10px; transform:translateX(-50%); z-index:4;
+  display:flex; gap:6px; padding:4px 8px; border-radius:999px; background:rgba(4,11,17,.75);
+}
+.sm-dots button {
+  width:8px; height:8px; padding:0; border:0; border-radius:50%;
+  background:rgba(255,255,255,.35); cursor:pointer; transition:width .2s,background .2s;
+}
+.sm-dots button.active {width:18px; border-radius:999px; background:#60daff}
+.sm-counter {
+  position:absolute; right:12px; bottom:10px; z-index:4;
+  font:700 11px/1 system-ui; color:#cceeff; background:rgba(4,11,17,.8);
+  border:1px solid rgba(96,218,255,.3); padding:4px 8px; border-radius:999px;
+}
+
 .sm-tag {font:700 12px/1.5 system-ui; text-transform:uppercase; letter-spacing:1.35px; color:#87ddff}
-.sm-copy h2 {margin:7px 0 8px; font:900 clamp(32px,4vw,52px)/1.06 system-ui; letter-spacing:-.045em; text-align:left}
+.sm-copy h2 {margin:6px 0 8px; font:900 clamp(26px,4.5vw,38px)/1.06 system-ui; letter-spacing:-.04em; text-align:left}
 .sm-copy h2 span {color:#5bd5ff}
 .sm-actions {display:flex; gap:10px; flex-wrap:wrap}
 .sm-buy,#sm-more,.sm-dismiss {
@@ -16,22 +57,33 @@
   font:700 15px/1.2 system-ui; color:white; background:#0b2133;
   border-radius:10px; min-height:44px; padding:11px 18px;
 }
-.sm-buy {display:inline-flex; align-items:center; justify-content:center; gap:14px; text-decoration:none; background:#60daff; color:#00172b; border-color:transparent}
+.sm-buy {display:inline-flex; align-items:center; justify-content:center; gap:10px; text-decoration:none; background:#60daff; color:#00172b; border-color:transparent}
 .sm-buy:hover {background:#b2efff;color:#00172b}
 #sm-more:hover,.sm-dismiss:hover {background:#1a455f}
 .sm-copy :focus-visible,.sm-dismiss:focus-visible {outline:3px solid white;outline-offset:3px}
-#sm-info {padding:0; width:min(510px,94vw); max-height:92vh; max-height:92dvh; overflow-y:auto; overscroll-behavior:contain; margin:auto}
-#sm-info::backdrop {background:#01060dcc;backdrop-filter:blur(5px)}
-html:has(#sm-info[open]) {overflow:hidden}
-.sm-dismiss {position:absolute; z-index:1; right:10px; top:10px; width:44px; padding:0; font-size:27px; border-radius:50%; background:#06101bee}
-#sm-info .sm-copy {padding:12px 26px 22px}
-#sm-info h2 {font-size:clamp(30px,6vw,40px)}
-#sm-info ul {padding:0; margin:12px 0 16px; list-style:none}
-#sm-info li {display:flex;gap:12px; font:400 14px/1.35 system-ui; color:#c7d9e6; margin:8px 0}
-#sm-info i {width:18px; text-align:center; color:#60daff; margin-top:4px}
-#sm-info b {display:block;color:white}
+.sm-dismiss {
+  position:absolute; z-index:6; right:10px; top:10px; width:38px; min-height:38px;
+  padding:0; font-size:24px; line-height:1; border-radius:50%; background:rgba(6,16,27,.88);
+}
+
+#sm-info .sm-copy {padding:16px 22px 20px}
+#sm-info ul.sm-features {
+  padding:0; margin:12px 0 16px; list-style:none;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;
+}
+#sm-info li {
+  display:flex; gap:10px; align-items:flex-start;
+  font:400 13px/1.38 system-ui; color:#c7d9e6;
+  background:#0a1726; border:1px solid rgba(96,218,255,.16);
+  border-radius:12px; padding:10px 11px; margin:0;
+  min-width:0;
+}
+#sm-info li span {min-width:0; overflow-wrap:anywhere}
+#sm-info i {width:16px; flex-shrink:0; text-align:center; color:#60daff; margin-top:3px; font-size:14px}
+#sm-info b {display:block; color:white; font-size:13.5px; margin-bottom:2px}
 #sm-info .sm-buy {width:100%}
-#sm-info small {display:block; margin-top:10px; text-align:center; color:#a5bacb}
+#sm-info small {display:block; margin-top:10px; text-align:center; color:#9eb5c8; font-size:12px}
+
 #home.stark-hero {min-height:0;padding:92px 0 32px}
 #featured-products {width:min(1100px,94%);margin:22px auto 28px;text-align:left}
 .fp-heading,.fp-controls:not([hidden]) {display:flex;align-items:center;gap:10px}
@@ -47,7 +99,15 @@ html:has(#sm-info[open]) {overflow:hidden}
   animation:fp-light 4s ease-in-out infinite alternate;
   transition:transform .25s,box-shadow .25s;
 }
-.fp-plak {--accent:#ffad68;--tint:255,154,76;animation-delay:-4s}
+.fp-plak {
+  --accent:#ff3b4a; --tint:255,59,74; animation-delay:-4s;
+  background:linear-gradient(135deg,rgba(120,255,168,.09) 0%,rgba(255,59,74,.16) 56%,#090d14 100%);
+}
+.fp-plak .fp-content .sm-tag {color:#78ffa8}
+.fp-plak .fp-visual {background:#0b0e14; border:1px solid rgba(255,255,255,.08)}
+.fp-plak .fp-visual img {object-fit:contain; padding:4px; box-sizing:border-box}
+.fp-plak .sm-buy {background:#ff3b4a; color:#ffffff}
+.fp-plak .sm-buy:hover {background:#ff5866; color:#ffffff; filter:none}
 @keyframes fp-light {to{border-color:rgba(var(--tint),.88)}}
 .fp-card .sm-art,.fp-visual {aspect-ratio:1.86;border-radius:8px;overflow:hidden}
 .fp-visual img {display:block;width:100%;height:100%;object-fit:cover}
@@ -69,7 +129,7 @@ html:has(#sm-info[open]) {overflow:hidden}
   .fp-content .sm-buy,.fp-content #sm-more {min-height:40px;padding:8px}
 }
 .fp-card .sm-buy {background:var(--accent)}
-.fp-card .sm-buy:hover {filter:brightness(1.15)}
+.fp-card:not(.fp-plak) .sm-buy:hover {filter:brightness(1.15)}
 #featured-products :focus-visible {outline:2px solid white;outline-offset:3px}
 @media(hover:hover) and (min-width:761px) {
   .fp-card:hover {transform:translateY(-4px);box-shadow:0 10px 30px rgba(var(--tint),.17)}
@@ -85,14 +145,24 @@ html:has(#sm-info[open]) {overflow:hidden}
   .sm-tag {font-size:10px;letter-spacing:.8px}
   .sm-actions>* {flex:auto}
   .sm-buy,#sm-more {padding:10px;font-size:14px}
-  #sm-info .sm-copy {padding:12px 16px 18px}
+  #sm-info .sm-copy {padding:14px 15px 18px}
 }
-@media(prefers-reduced-motion:reduce){.fp-card{animation:none;transition:none}}
+@media(max-width:560px){
+  #sm-info ul.sm-features {grid-template-columns:1fr}
+  .sm-slider {max-height:200px}
+  .fp-card {grid-template-columns:108px minmax(0,1fr); gap:10px 12px; padding:12px}
+  .fp-content {display:contents}
+  .fp-card .sm-art,.fp-visual {grid-row:1/3; align-self:center; width:100%}
+  .fp-content .sm-tag {align-self:end; font-size:9.5px; line-height:1.3}
+  .fp-content h3 {align-self:start; margin:0; font-size:21px}
+  .fp-content p,.fp-content .sm-actions {grid-column:1/-1; margin:0}
+  .fp-content p {font-size:13px}
+  .fp-content .sm-actions>* {flex:1 1 0; min-width:0}
+  .fp-content .sm-buy,.fp-content #sm-more {min-height:40px; padding:8px 10px; font-size:13.5px}
+}
+@media(prefers-reduced-motion:reduce){.fp-card,.sm-slides{animation:none;transition:none}}
 .floating-btn.fp-overlap:not(:focus-visible) {visibility:hidden!important;pointer-events:none;transition:none!important}
 
 @media (min-width:761px) and (max-width:932px), (max-width:492px) {
   .fp-card {gap:8px 12px;padding:12px}
 }
-
-#sm-info .sm-art {max-height:21dvh;aspect-ratio:auto;height:210px;background-color:#040b11}
-#sm-info .sm-dismiss {position:sticky;float:right;margin:10px 10px -54px 0}

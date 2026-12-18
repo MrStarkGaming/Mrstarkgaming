@@ -11,23 +11,95 @@
   function muted() {
     try { return Number(localStorage.getItem(key)) > Date.now(); } catch { return false; }
   }
+
+  // Multi-image slider inside #sm-info (auto-activates when 2+ <img> slides are present)
+  const slider = document.getElementById("sm-slider");
+  const track = document.getElementById("sm-slides");
+  const prevBtn = slider ? slider.querySelector(".sm-prev") : null;
+  const nextBtn = slider ? slider.querySelector(".sm-next") : null;
+  const dotsWrap = document.getElementById("sm-dots");
+  const counterEl = document.getElementById("sm-counter");
+  const slides = track ? Array.from(track.querySelectorAll("img")) : [];
+  let slideIdx = 0;
+  let slideTimer = null;
+
+  function goToSlide(idx) {
+    if (!slides.length || !track) return;
+    slideIdx = (idx + slides.length) % slides.length;
+    track.style.transform = `translateX(-${slideIdx * 100}%)`;
+    if (counterEl && !counterEl.hidden) {
+      counterEl.textContent = `${slideIdx + 1} / ${slides.length}`;
+    }
+    if (dotsWrap) {
+      dotsWrap.querySelectorAll("button").forEach((b, i) => b.classList.toggle("active", i === slideIdx));
+    }
+  }
+
+  function stopAutoSlide() {
+    clearInterval(slideTimer);
+    slideTimer = null;
+  }
+
+  function startAutoSlide() {
+    stopAutoSlide();
+    if (slides.length <= 1 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    slideTimer = setInterval(() => {
+      if (modal.open) goToSlide(slideIdx + 1);
+    }, 4000);
+  }
+
+  if (slides.length > 1 && prevBtn && nextBtn && dotsWrap && counterEl) {
+    prevBtn.hidden = false;
+    nextBtn.hidden = false;
+    dotsWrap.hidden = false;
+    counterEl.hidden = false;
+    dotsWrap.innerHTML = slides
+      .map((_, i) => `<button type="button" aria-label="Slide ${i + 1}" class="${i === 0 ? "active" : ""}"></button>`)
+      .join("");
+    dotsWrap.querySelectorAll("button").forEach((btn, i) => {
+      btn.addEventListener("click", () => { goToSlide(i); startAutoSlide(); });
+    });
+    prevBtn.addEventListener("click", () => { goToSlide(slideIdx - 1); startAutoSlide(); });
+    nextBtn.addEventListener("click", () => { goToSlide(slideIdx + 1); startAutoSlide(); });
+
+    let touchStartX = 0;
+    slider.addEventListener("touchstart", (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    slider.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) { goToSlide(dx < 0 ? slideIdx + 1 : slideIdx - 1); startAutoSlide(); }
+    }, { passive: true });
+    slider.addEventListener("mouseenter", stopAutoSlide);
+    slider.addEventListener("mouseleave", startAutoSlide);
+    modal.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { goToSlide(slideIdx - 1); startAutoSlide(); }
+      if (e.key === "ArrowRight") { goToSlide(slideIdx + 1); startAutoSlide(); }
+    });
+  }
+
+  function openModal() {
+    clearTimeout(timer);
+    goToSlide(0);
+    modal.showModal();
+    startAutoSlide();
+  }
+
   more.hidden = false;
-  more.addEventListener("click", () => { clearTimeout(timer); modal.showModal(); });
+  more.addEventListener("click", openModal);
   modal.querySelector(".sm-dismiss").addEventListener("click", () => modal.close());
-  modal.addEventListener("close", snooze);
-  modal.addEventListener("click", e => {
+  modal.addEventListener("close", () => { stopAutoSlide(); snooze(); });
+  modal.addEventListener("click", (e) => {
     if (e.target !== modal) return;
     const r = modal.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close();
   });
-  document.querySelectorAll(".sm-buy").forEach(link => link.addEventListener("click", () => {
+  document.querySelectorAll(".sm-buy").forEach((link) => link.addEventListener("click", () => {
     snooze();
     if (modal.open) modal.close();
   }));
   timer = setTimeout(() => {
     if (muted() || document.hidden || location.hash || scrollY > 90 ||
         document.activeElement !== document.body || document.querySelector("dialog[open],.nav-links.active")) return;
-    modal.showModal();
+    openModal();
   }, 3000);
 })();
 
