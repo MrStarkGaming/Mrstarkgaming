@@ -91,18 +91,6 @@
 
     </header>
 
-    <aside class="sm-ad" aria-label="Stark Menu V2.0">
-        <div class="sm-art" role="img" aria-label="Stark Menu drift controls and the Power Wheel with Planetary System selected"></div>
-        <div class="sm-copy">
-            <div class="sm-tag">NFS Most Wanted (2005) &nbsp;/&nbsp; v1.3 only</div>
-            <h2>Stark Menu <span>V2.0</span></h2>
-            <p>Drift around Rockport, trigger superpowers and cut car edits to your music.</p>
-            <div class="sm-actions">
-                <a class="sm-buy" href="https://stark-menu-store.sagarverma95604-a99.workers.dev/" target="_blank" rel="noopener noreferrer">Buy Now <span aria-hidden="true">↗</span></a>
-                <button type="button" hidden id="sm-more" aria-haspopup="dialog" aria-controls="sm-info">Explore Features</button>
-            </div>
-        </div>
-    </aside>
     <dialog id="sm-info" aria-labelledby="sm-title">
         <button type="button" class="sm-dismiss" aria-label="Close Stark Menu preview" autofocus>×</button>
         <div class="sm-art" role="img" aria-label="Stark Menu drift controls and the Power Wheel with Planetary System selected"></div>
@@ -160,31 +148,40 @@
     </section>
     <div id="search-results" class="games-grid" style="display:none;"></div>
 
-    <!-- ========================================= -->
-<!-- PAID PARTNER / COLLABORATION BANNER       -->
-<!-- ========================================= -->
-<section id="partner-ads" class="stark-section partner-section">
-    <a href="https://go.plakmp.com/stark" class="partner-banner" target="_blank" rel="noopener noreferrer sponsored">
-
-        <div class="partner-thumb">
-            <img src="https://static.plakmp.com/media/feature-logos/plak-feature-editions.png" alt="Official Partner">
-        </div>
-
-        <div class="partner-info">
-            <div class="partner-badges">
-                <span class="p-badge-main">◈ OFFICIAL PARTNER</span>
-                <span class="p-badge-sub">SPONSORED</span>
+    <section id="featured-products" aria-labelledby="featured-heading">
+        <div class="fp-heading">
+            <h2 id="featured-heading">Featured Products</h2>
+            <div class="fp-controls" hidden>
+                <button type="button" aria-label="Previous product" aria-controls="fp-list">←</button>
+                <button type="button" aria-label="Next product" aria-controls="fp-list">→</button>
             </div>
-            <h3>NFS Most Wanted Plak Graphics</h3>
-            <p>Get Lifetime Game Access with One-Time Purchase + 15% OFF & Explore 15 Stunning Graphics Mods! for Mr Stark Gaming Community!</p>
         </div>
-
-        <div class="partner-cta">
-            CLAIM 80% OFF <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        <div id="fp-list">
+            <article class="fp-card">
+                <div class="sm-art" role="img" aria-label="Dynamic Drift controls and the Power Wheel with Planetary System selected"></div>
+                <div class="fp-content">
+                    <div class="sm-tag">NFS Most Wanted (2005) · v1.3 only</div>
+                    <h3>Stark Menu <span>V2.0</span></h3>
+                    <p>Switch powers mid-chase, drift through Rockport and create car edits synced to your music.</p>
+                    <div class="sm-actions">
+                        <a class="sm-buy" href="https://stark-menu-store.sagarverma95604-a99.workers.dev/" target="_blank" rel="noopener noreferrer">Buy Now <span aria-hidden="true">↗</span></a>
+                        <button type="button" hidden id="sm-more" aria-haspopup="dialog" aria-controls="sm-info">Explore Features</button>
+                    </div>
+                </div>
+            </article>
+            <article class="fp-card fp-plak" id="partner-ads">
+                <div class="fp-visual"><img src="https://static.plakmp.com/media/feature-logos/plak-feature-editions.png" alt="Plak"></div>
+                <div class="fp-content">
+                    <div class="sm-tag">Official Partner · Sponsored</div>
+                    <h3>Plak <span>Graphics</span></h3>
+                    <p>Explore 15 graphics mods for NFS Most Wanted and see the latest offer for the Mr Stark Gaming community.</p>
+                    <div class="sm-actions">
+                        <a class="sm-buy" href="https://go.plakmp.com/stark" target="_blank" rel="noopener noreferrer sponsored">View Offer <span aria-hidden="true">↗</span></a>
+                    </div>
+                </div>
+            </article>
         </div>
-
-    </a>
-</section>
+    </section>
 
     <!-- ========================================= -->
     <!-- PC Games Section -->

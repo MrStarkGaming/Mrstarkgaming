@@ -1,23 +1,15 @@
-.sm-ad, #sm-info {
+#sm-info {
   box-sizing:border-box; color:#f5fbff; background:#06101b;
   border:1px solid #28506a; border-radius:20px; overflow:hidden;
   box-shadow:0 14px 45px #0006;
-}
-.sm-ad {
-  position:relative; width:min(1140px,94%); margin:100px auto 0;
-  background:radial-gradient(ellipse at 45% 130%,#0c3759,transparent 65%),#06101b;
 }
 .sm-art {
   background:url("stark-menu.jpg") center / contain no-repeat;
   aspect-ratio:1.86;
 }
-.sm-ad .sm-art {position:absolute;right:1%;top:0;width:48%;height:100%}
-.sm-copy {position:relative; padding:28px clamp(20px,3vw,44px)}
-.sm-ad .sm-copy {width:44%}
 .sm-tag {font:700 12px/1.5 system-ui; text-transform:uppercase; letter-spacing:1.35px; color:#87ddff}
 .sm-copy h2 {margin:7px 0 8px; font:900 clamp(32px,4vw,52px)/1.06 system-ui; letter-spacing:-.045em; text-align:left}
 .sm-copy h2 span {color:#5bd5ff}
-.sm-copy p {margin:0 0 20px; font:400 16px/1.48 system-ui; color:#c6d9e9;max-width:425px}
 .sm-actions {display:flex; gap:10px; flex-wrap:wrap}
 .sm-buy,#sm-more,.sm-dismiss {
   box-sizing:border-box; border:1px solid #53809b; cursor:pointer;
@@ -32,7 +24,7 @@
 #sm-info::backdrop {background:#01060dcc;backdrop-filter:blur(5px)}
 html:has(#sm-info[open]) {overflow:hidden}
 .sm-dismiss {position:absolute; z-index:1; right:10px; top:10px; width:44px; padding:0; font-size:27px; border-radius:50%; background:#06101bee}
-#sm-info .sm-copy {padding:0 26px 22px}
+#sm-info .sm-copy {padding:12px 26px 22px}
 #sm-info h2 {font-size:clamp(30px,6vw,40px)}
 #sm-info ul {padding:0; margin:16px 0 20px; list-style:none}
 #sm-info li {display:flex;gap:12px; font:400 15px/1.4 system-ui; color:#c7d9e6; margin:10px 0}
@@ -40,20 +32,49 @@ html:has(#sm-info[open]) {overflow:hidden}
 #sm-info b {color:white}
 #sm-info .sm-buy {width:100%}
 #sm-info small {display:block; margin-top:10px; text-align:center; color:#a5bacb}
-.sm-ad ~ #home.stark-hero {padding-top:20px;min-height:0;padding-bottom:30px}
-@media(max-width:980px){
-  .sm-ad .sm-copy {width:48%;padding:22px}
+#home.stark-hero {min-height:0;padding:92px 0 32px}
+#featured-products {width:min(1140px,94%);margin:36px auto 48px;text-align:left}
+.fp-heading,.fp-controls:not([hidden]) {display:flex;align-items:center;gap:10px}
+.fp-heading {justify-content:space-between;margin-bottom:18px}
+.fp-heading h2 {margin:0;font:800 clamp(21px,3vw,34px)/1.15 system-ui;letter-spacing:-.04em}
+#fp-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.fp-card {
+  --accent:#60daff; --tint:96,218,255;
+  border-radius:20px;overflow:hidden;display:flex;flex-direction:column;
+  background:linear-gradient(140deg,rgba(var(--tint),.12),transparent 85%),#070d16;
+  border:1px solid rgba(var(--tint),.42);
+  animation:fp-light 4s ease-in-out infinite alternate;
+  transition:transform .25s,box-shadow .25s;
 }
-@media(max-width:740px){
-  .sm-ad {margin-top:84px;max-width:510px}
-  .sm-ad .sm-copy,#sm-info .sm-copy {width:auto;padding:0 16px 18px}
-  .sm-tag {font-size:10px;letter-spacing:.9px}
-  .sm-copy p {font-size:15px;margin-bottom:14px}
+.fp-plak {--accent:#ffad68;--tint:255,154,76;animation-delay:-4s}
+@keyframes fp-light {to{border-color:rgba(var(--tint),.88)}}
+.fp-visual {aspect-ratio:1.86;position:relative;overflow:hidden;background:#100d0c}
+.fp-visual img {position:absolute;width:100%;height:100%;object-fit:cover}
+.fp-content {padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;flex:1}
+.fp-content .sm-tag,.fp-content h3 span {color:var(--accent)}
+.fp-content h3 {margin:7px 0 10px;font:900 clamp(29px,3.3vw,43px)/1.08 system-ui;letter-spacing:-.04em}
+.fp-content p {margin:0 0 22px;font:400 16px/1.5 system-ui;color:#d0dbe5}
+.fp-content .sm-actions {margin-top:auto}
+.fp-card .sm-buy {background:var(--accent)}
+.fp-card .sm-buy:hover {filter:brightness(1.15)}
+#featured-products :focus-visible {outline:2px solid white;outline-offset:3px}
+@media(hover:hover) and (min-width:761px) {
+  .fp-card:hover {transform:translateY(-4px);box-shadow:0 10px 30px rgba(var(--tint),.17)}
+}
+@media(min-width:761px){.fp-heading .fp-controls:not([hidden]){display:none}}
+@media(max-width:760px){
+  .fp-controls button {background:#122032;border:1px solid #52718b;color:white;border-radius:50%;width:40px;height:40px;cursor:pointer;font:22px system-ui}
+  .fp-controls button:disabled {opacity:.4;cursor:default}
+  .fp-controls:not([hidden]) {gap:5px}
+  #featured-products {margin:24px auto 30px}
+  #fp-list {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:thin;scrollbar-color:#54809d transparent;padding-bottom:10px}
+  .fp-card {flex:0 0 93%;box-sizing:border-box;scroll-snap-align:start}
+  .fp-content {padding:16px}
+  .fp-content p {font-size:15px}
+  .sm-tag {font-size:10px;letter-spacing:.8px}
   .sm-actions>* {flex:auto}
-  .sm-buy,#sm-more {padding:10px 12px;font-size:14px}
+  .sm-buy,#sm-more {padding:10px;font-size:14px}
+  #sm-info .sm-copy {padding:12px 16px 18px}
 }
-.sm-ad {animation:sm-pulse 4s ease-in-out infinite alternate}
-@keyframes sm-pulse {to{border-color:#3986a9;box-shadow:0 0 28px #009dff32}}
-#sm-info .sm-copy {padding-top:12px}
-@media(max-width:740px){.sm-ad .sm-art {position:relative;width:100%;height:auto;right:auto}.sm-ad .sm-copy{padding-top:12px}}
-@media(prefers-reduced-motion:reduce){.sm-ad{animation:none}}
+@media(prefers-reduced-motion:reduce){.fp-card{animation:none;transition:none}}
+.floating-btn.fp-overlap:not(:focus-visible) {visibility:hidden!important;pointer-events:none;transition:none!important}
