@@ -2,14 +2,15 @@
   const modal = document.getElementById("sm-info");
   if (!modal || !modal.showModal) return;
   const more = document.getElementById("sm-more");
-  const key = "stark-menu-v2:snooze";
+  const key = "stark-menu-v2:seen";
   let timer;
+  try { localStorage.removeItem("stark-menu-v2:snooze"); } catch {}
   function snooze() {
     clearTimeout(timer);
-    try { localStorage.setItem(key, String(Date.now() + 86400000)); } catch {}
+    try { sessionStorage.setItem(key, "1"); } catch {}
   }
   function muted() {
-    try { return Number(localStorage.getItem(key)) > Date.now(); } catch { return false; }
+    try { return sessionStorage.getItem(key) === "1"; } catch { return false; }
   }
 
   // Multi-image slider inside #sm-info (auto-activates when 2+ <img> slides are present)
@@ -97,10 +98,11 @@
     if (modal.open) modal.close();
   }));
   timer = setTimeout(() => {
-    if (muted() || document.hidden || location.hash || scrollY > 90 ||
-        document.activeElement !== document.body || document.querySelector("dialog[open],.nav-links.active")) return;
+    const activeTag = document.activeElement ? document.activeElement.tagName : "";
+    if (muted() || document.hidden || ["INPUT", "TEXTAREA", "SELECT"].includes(activeTag) ||
+        document.querySelector("dialog[open],.nav-links.active")) return;
     openModal();
-  }, 3000);
+  }, 1500);
 })();
 
 (() => {
