@@ -33,14 +33,15 @@ html:has(#sm-info[open]) {overflow:hidden}
 #sm-info .sm-buy {width:100%}
 #sm-info small {display:block; margin-top:10px; text-align:center; color:#a5bacb}
 #home.stark-hero {min-height:0;padding:92px 0 32px}
-#featured-products {width:min(1140px,94%);margin:36px auto 48px;text-align:left}
+#featured-products {width:min(1100px,94%);margin:22px auto 28px;text-align:left}
 .fp-heading,.fp-controls:not([hidden]) {display:flex;align-items:center;gap:10px}
-.fp-heading {justify-content:space-between;margin-bottom:18px}
-.fp-heading h2 {margin:0;font:800 clamp(21px,3vw,34px)/1.15 system-ui;letter-spacing:-.04em}
-#fp-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.fp-heading {justify-content:space-between;margin-bottom:12px}
+.fp-heading h2 {margin:0;font:800 clamp(19px,2.2vw,26px)/1.15 system-ui;letter-spacing:-.04em}
+#fp-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .fp-card {
   --accent:#60daff; --tint:96,218,255;
-  border-radius:20px;overflow:hidden;display:flex;flex-direction:column;
+  border-radius:14px;overflow:hidden;display:grid;align-items:center;
+  grid-template-columns:36% minmax(0,1fr);gap:16px;padding:14px;container-type:inline-size;
   background:linear-gradient(140deg,rgba(var(--tint),.12),transparent 85%),#070d16;
   border:1px solid rgba(var(--tint),.42);
   animation:fp-light 4s ease-in-out infinite alternate;
@@ -48,13 +49,25 @@ html:has(#sm-info[open]) {overflow:hidden}
 }
 .fp-plak {--accent:#ffad68;--tint:255,154,76;animation-delay:-4s}
 @keyframes fp-light {to{border-color:rgba(var(--tint),.88)}}
-.fp-visual {aspect-ratio:1.86;position:relative;overflow:hidden;background:#100d0c}
-.fp-visual img {position:absolute;width:100%;height:100%;object-fit:cover}
-.fp-content {padding:clamp(18px,2vw,28px);display:flex;flex-direction:column;flex:1}
+.fp-card .sm-art,.fp-visual {aspect-ratio:1.86;border-radius:8px;overflow:hidden}
+.fp-visual img {display:block;width:100%;height:100%;object-fit:cover}
+.fp-content {min-width:0}
+.fp-content .sm-tag {font-size:10px;letter-spacing:.65px}
 .fp-content .sm-tag,.fp-content h3 span {color:var(--accent)}
-.fp-content h3 {margin:7px 0 10px;font:900 clamp(29px,3.3vw,43px)/1.08 system-ui;letter-spacing:-.04em}
-.fp-content p {margin:0 0 22px;font:400 16px/1.5 system-ui;color:#d0dbe5}
-.fp-content .sm-actions {margin-top:auto}
+.fp-content h3 {margin:4px 0;font:850 clamp(20px,5cqw,26px)/1.12 system-ui;letter-spacing:-.035em}
+.fp-content p {margin:0 0 12px;font:400 14px/1.35 system-ui;color:#d0dbe5}
+.fp-content .sm-actions {gap:8px}
+.fp-content .sm-buy,.fp-content #sm-more {min-height:38px;padding:8px 14px;font-size:14px;gap:8px;border-radius:8px}
+@container (max-width:400px) {
+  .fp-content {display:contents}
+  .fp-card .sm-art,.fp-visual {grid-row:1/3;align-self:center}
+  .fp-content .sm-tag {align-self:end;font-size:9px;line-height:1.3}
+  .fp-content h3 {align-self:start;margin:0}
+  .fp-content p,.fp-content .sm-actions {grid-column:1/-1;margin:0}
+  .fp-content p {font-size:13px}
+  .fp-content .sm-actions>* {flex:1}
+  .fp-content .sm-buy,.fp-content #sm-more {min-height:40px;padding:8px}
+}
 .fp-card .sm-buy {background:var(--accent)}
 .fp-card .sm-buy:hover {filter:brightness(1.15)}
 #featured-products :focus-visible {outline:2px solid white;outline-offset:3px}
@@ -66,11 +79,9 @@ html:has(#sm-info[open]) {overflow:hidden}
   .fp-controls button {background:#122032;border:1px solid #52718b;color:white;border-radius:50%;width:40px;height:40px;cursor:pointer;font:22px system-ui}
   .fp-controls button:disabled {opacity:.4;cursor:default}
   .fp-controls:not([hidden]) {gap:5px}
-  #featured-products {margin:24px auto 30px}
+  #featured-products {margin:16px auto 22px}
   #fp-list {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:thin;scrollbar-color:#54809d transparent;padding-bottom:10px}
   .fp-card {flex:0 0 93%;box-sizing:border-box;scroll-snap-align:start}
-  .fp-content {padding:16px}
-  .fp-content p {font-size:15px}
   .sm-tag {font-size:10px;letter-spacing:.8px}
   .sm-actions>* {flex:auto}
   .sm-buy,#sm-more {padding:10px;font-size:14px}
@@ -78,3 +89,7 @@ html:has(#sm-info[open]) {overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.fp-card{animation:none;transition:none}}
 .floating-btn.fp-overlap:not(:focus-visible) {visibility:hidden!important;pointer-events:none;transition:none!important}
+
+@media (min-width:761px) and (max-width:932px), (max-width:492px) {
+  .fp-card {gap:8px 12px;padding:12px}
+}
